@@ -521,10 +521,57 @@ PARAMETERS
 Parameter	Type	Required/Optional	Description
 symbol	string	Required	The currency pair symbol (xht-usdt)
 
-Tickers
+<html>
+<body>
+<!--StartFragment--><h2 id="tickers" style="font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 19px; font-weight: bold; margin-right: 355.5px; padding: 1.2em 28px; box-sizing: border-box; display: block; clear: both; margin-top: 4em; margin-bottom: 0px; border-top: 1px solid rgb(204, 204, 204); background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0)); color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(243, 247, 249); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Tickers</h2><blockquote style="background-color: rgb(30, 34, 36); color: rgb(255, 255, 255); margin: 0px; width: 355.5px; float: right; clear: right; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><p style="line-height: 1.6; margin: 0px; background-color: rgb(25, 29, 31); padding: 13px 2em; color: rgb(238, 238, 238);">Request</p></blockquote><div class="highlight" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36); clear: none; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><pre class="highlight shell tab-shell" style="overflow: auto; font-family: Consolas, Menlo, Monaco, &quot;Lucida Console&quot;, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Courier New&quot;, monospace, serif; font-size: 12px; color: rgb(255, 255, 255); background-color: rgb(30, 34, 36); line-height: 1.5; margin: 0px; width: 355.5px; float: right; clear: right; box-sizing: border-box; padding: 2em 28px;"><code style="font-family: Consolas, Menlo, Monaco, &quot;Lucida Console&quot;, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Courier New&quot;, monospace, serif; font-size: 12px; line-height: 1.5; word-break: break-all; hyphens: auto; background-color: transparent; padding: 0px; border-radius: 3px;">curl <span class="nt" style="color: rgb(249, 38, 114);">-X</span> GET <span class="s2" style="color: rgb(230, 219, 116);">"https://api.hollaex.com/v2/tickers"</span>
+</code></pre></div><blockquote style="background-color: rgb(30, 34, 36); color: rgb(255, 255, 255); margin: 0px; width: 355.5px; float: right; clear: right; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><p style="line-height: 1.6; margin: 0px; background-color: rgb(25, 29, 31); padding: 13px 2em; color: rgb(238, 238, 238);">Response</p></blockquote><div class="highlight" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36); clear: none; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><pre class="highlight json tab-json" style="overflow: auto; font-family: Consolas, Menlo, Monaco, &quot;Lucida Console&quot;, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Courier New&quot;, monospace, serif; font-size: 12px; color: rgb(255, 255, 255); background-color: rgb(30, 34, 36); line-height: 1.5; margin: 0px; width: 355.5px; float: right; clear: right; box-sizing: border-box; padding: 2em 28px;"><code style="font-family: Consolas, Menlo, Monaco, &quot;Lucida Console&quot;, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Courier New&quot;, monospace, serif; font-size: 12px; line-height: 1.5; word-break: break-all; hyphens: auto; background-color: transparent; padding: 0px; border-radius: 3px;"><span class="p">{</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+    </span><span class="nl" style="color: rgb(249, 38, 114);">"xht-usdt"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="p">{</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"time"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="s2" style="color: rgb(230, 219, 116);">"2021-04-27T03:05:41.012Z"</span><span class="p">,</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"open"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="mf" style="color: rgb(174, 129, 255);">0.54</span><span class="p">,</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"close"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="mf" style="color: rgb(174, 129, 255);">0.54</span><span class="p">,</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"high"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="mf" style="color: rgb(174, 129, 255);">0.54</span><span class="p">,</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"low"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="mf" style="color: rgb(174, 129, 255);">0.54</span><span class="p">,</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"last"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="mf" style="color: rgb(174, 129, 255);">0.54</span><span class="p">,</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"volume"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="mf" style="color: rgb(174, 129, 255);">18653.3</span><span class="p">,</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"symbol"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="s2" style="color: rgb(230, 219, 116);">"xht-usdt"</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+    </span><span class="p">},</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+    </span><span class="err" style="color: rgb(150, 0, 80);">...</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+</span><span class="p">}</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+</span></code></pre></div><p style="margin-right: 355.5px; padding: 0px 28px; box-sizing: border-box; display: block; line-height: 1.6; margin-top: 0px; color: rgb(51, 51, 51); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(243, 247, 249); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">This endpoint retrieves ticker information for all pairs.</p><h3 id="http-request-6" style="font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 15px; font-weight: bold; margin-right: 355.5px; padding: 0px 28px; box-sizing: border-box; display: block; margin-top: 2.5em; margin-bottom: 0.8em; color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(243, 247, 249); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">HTTP Request</h3><p style="margin-right: 355.5px; padding: 0px 28px; box-sizing: border-box; display: block; line-height: 1.6; margin-top: 0px; color: rgb(51, 51, 51); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(243, 247, 249); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><code style="font-family: Consolas, Menlo, Monaco, &quot;Lucida Console&quot;, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Courier New&quot;, monospace, serif; font-size: 12px; line-height: 1.5; word-break: break-all; hyphens: auto; background-color: rgba(0, 0, 0, 0.05); padding: 3px; border-radius: 3px;">GET https://api.hollaex.com/v2/tickers</code></p><h2 id="orderbook" style="font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 19px; font-weight: bold; margin-right: 355.5px; padding: 1.2em 28px; box-sizing: border-box; display: block; clear: both; margin-top: 4em; margin-bottom: 0px; border-top: 1px solid rgb(204, 204, 204); background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0)); color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(243, 247, 249); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Orderbook</h2><blockquote style="background-color: rgb(30, 34, 36); color: rgb(255, 255, 255); margin: 0px; width: 355.5px; float: right; clear: right; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><p style="line-height: 1.6; margin: 0px; background-color: rgb(25, 29, 31); padding: 13px 2em; color: rgb(238, 238, 238);">Request</p></blockquote><div class="highlight" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36); clear: none; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><pre class="highlight shell tab-shell" style="overflow: auto; font-family: Consolas, Menlo, Monaco, &quot;Lucida Console&quot;, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Courier New&quot;, monospace, serif; font-size: 12px; color: rgb(255, 255, 255); background-color: rgb(30, 34, 36); line-height: 1.5; margin: 0px; width: 355.5px; float: right; clear: right; box-sizing: border-box; padding: 2em 28px;"><code style="font-family: Consolas, Menlo, Monaco, &quot;Lucida Console&quot;, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Courier New&quot;, monospace, serif; font-size: 12px; line-height: 1.5; word-break: break-all; hyphens: auto; background-color: transparent; padding: 0px; border-radius: 3px;">curl <span class="nt" style="color: rgb(249, 38, 114);">-X</span> GET <span class="s2" style="color: rgb(230, 219, 116);">"https://api.hollaex.com/v2/orderbook?symbol=xht-usdt"</span>
+</code></pre></div><blockquote style="background-color: rgb(30, 34, 36); color: rgb(255, 255, 255); margin: 0px; width: 355.5px; float: right; clear: right; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><p style="line-height: 1.6; margin: 0px; background-color: rgb(25, 29, 31); padding: 13px 2em; color: rgb(238, 238, 238);">Response</p></blockquote><div class="highlight" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36); clear: none; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><pre class="highlight json tab-json" style="overflow: auto; font-family: Consolas, Menlo, Monaco, &quot;Lucida Console&quot;, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Courier New&quot;, monospace, serif; font-size: 12px; color: rgb(255, 255, 255); background-color: rgb(30, 34, 36); line-height: 1.5; margin: 0px; width: 355.5px; float: right; clear: right; box-sizing: border-box; padding: 2em 28px;"><code style="font-family: Consolas, Menlo, Monaco, &quot;Lucida Console&quot;, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Courier New&quot;, monospace, serif; font-size: 12px; line-height: 1.5; word-break: break-all; hyphens: auto; background-color: transparent; padding: 0px; border-radius: 3px;"><span class="p">{</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+    </span><span class="nl" style="color: rgb(249, 38, 114);">"xht-usdt"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="p">{</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"bids"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="p">[</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.212</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">8</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.21</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">5</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.208</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">15</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.206</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">583</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.205</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">1000</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.204</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">1000</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.203</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">1000</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.202</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">1000</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.201</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">1000</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.2</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">1000</span><span class="p">]</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"asks"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="p">[</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.23</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">45</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.24</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">824</span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+            </span><span class="p">[</span><span class="mf" style="color: rgb(174, 129, 255);">0.248</span><span class="p">,</span><span class="mi" style="color: rgb(174, 129, 255);">10</span><span class="p">]</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="p">],</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+        </span><span class="nl" style="color: rgb(249, 38, 114);">"timestamp"</span><span class="p">:</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);"> </span><span class="s2" style="color: rgb(230, 219, 116);">"2018-03-02T21:36:29.395Z"</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+    </span><span class="p">}</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+</span><span class="p">}</span><span class="w" style="color: rgb(255, 255, 255); background-color: rgb(30, 34, 36);">
+</span></code></pre></div><p style="margin-right: 355.5px; padding: 0px 28px; box-sizing: border-box; display: block; line-height: 1.6; margin-top: 0px; color: rgb(51, 51, 51); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(243, 247, 249); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">This endpoint retrieves 10 level bids and 10 level asks of the orderbook for a symbol.</p><h3 id="http-request-7" style="font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 15px; font-weight: bold; margin-right: 355.5px; padding: 0px 28px; box-sizing: border-box; display: block; margin-top: 2.5em; margin-bottom: 0.8em; color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(243, 247, 249); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">HTTP Request</h3><p style="margin-right: 355.5px; padding: 0px 28px; box-sizing: border-box; display: block; line-height: 1.6; margin-top: 0px; color: rgb(51, 51, 51); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(243, 247, 249); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><code style="font-family: Consolas, Menlo, Monaco, &quot;Lucida Console&quot;, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Courier New&quot;, monospace, serif; font-size: 12px; line-height: 1.5; word-break: break-all; hyphens: auto; background-color: rgba(0, 0, 0, 0.05); padding: 3px; border-radius: 3px;">GET https://api.hollaex.com/v2/orderbook?symbol=${symbol}</code></p><h3 id="parameters-2" style="font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; font-size: 15px; font-weight: bold; margin-right: 355.5px; padding: 0px 28px; box-sizing: border-box; display: block; margin-top: 2.5em; margin-bottom: 0.8em; color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(243, 247, 249); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">PARAMETERS</h3>
+
+Parameter | Type | Required/Optional | Description
+-- | -- | -- | --
+symbol | string | Required | The currency pair symbol (xht-usdt, etc.)
+
+<!--EndFragment-->
+</body>
+</html>Tickers
 Request
 
-curl -X GET "https://app.foruspf.com/api/v2/tickers"
+curl -X GET "https://api.hollaex.com/v2/tickers"
 Response
 
 {
@@ -543,12 +590,12 @@ Response
 This endpoint retrieves ticker information for all pairs.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/tickers
+GET https://api.hollaex.com/v2/tickers
 
 Orderbook
 Request
 
-curl -X GET "https://app.foruspf.com/api/v2/orderbook?symbol=xht-usdt"
+curl -X GET "https://api.hollaex.com/v2/orderbook?symbol=xht-usdt"
 Response
 
 {
@@ -576,7 +623,7 @@ Response
 This endpoint retrieves 10 level bids and 10 level asks of the orderbook for a symbol.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/orderbook?symbol=${symbol}
+GET https://api.hollaex.com/v2/orderbook?symbol=${symbol}
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -584,7 +631,7 @@ symbol	string	Required	The currency pair symbol (xht-usdt, etc.)
 Orderbooks
 Request
 
-curl -X GET "https://app.foruspf.com/api/v2/orderbooks"
+curl -X GET "https://api.hollaex.com/v2/orderbooks"
 Response
 
 {
@@ -603,12 +650,12 @@ Response
 This endpoint retrieves 10 level bids and 10 level asks of the orderbook for all symbols.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/orderbooks
+GET https://api.hollaex.com/v2/orderbooks
 
 Trades
 Request
 
-curl -X GET "https://app.foruspf.com/api/v2/trades?symbol=xht-usdt"
+curl -X GET "https://api.hollaex.com/v2/trades?symbol=xht-usdt"
 Response
 
 {
@@ -637,7 +684,7 @@ Response
 This endpoint retrieves the last 30 trades.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/trades
+GET https://api.hollaex.com/v2/trades
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -645,7 +692,7 @@ symbol	string	Optional	The currency pair symbol (xht-usdt, etc.)
 Chart
 Request
 
-curl -X GET "https://app.foruspf.com/api/v2/chart?symbol=xht-usdt&resolution=1D&from=1616987453&to=1619579513"
+curl -X GET "https://api.hollaex.com/v2/chart?symbol=xht-usdt&resolution=1D&from=1616987453&to=1619579513"
 Response
 
 [
@@ -672,7 +719,7 @@ Response
 This endpoint retrieves a trading pair's trade history HOLCV.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/chart?symbol=${symbol}&resolution=${resolution}&from=${from}&to=${to}
+GET https://api.hollaex.com/v2/chart?symbol=${symbol}&resolution=${resolution}&from=${from}&to=${to}
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -683,7 +730,7 @@ to	string	Required	Ending UNIX timestamp
 Charts
 Request
 
-curl -X GET "https://app.foruspf.com/api/v2/charts?resolution=1D&from=1551663947&to=1582768007"
+curl -X GET "https://api.hollaex.com/v2/charts?resolution=1D&from=1551663947&to=1582768007"
 Response
 
 {
@@ -723,7 +770,7 @@ Response
 This endpoint retrieves trade history HOLCV for all pairs.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/charts?resolution=${resolution}&from=${from}&to=${to}
+GET https://api.hollaex.com/v2/charts?resolution=${resolution}&from=${from}&to=${to}
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -731,7 +778,7 @@ resolution	string	Required	Time interval resolution (15, 60, 240, 1D, 1W)
 from	string	Required	Beginning UNIX timestamp
 to	string	Required	Ending UNIX timestamp
 Private
- You must replace API_KEY, API_SIGNATURE, and API_EXPIRES with your own values in the header of all private http requests. Refer to the [authentication section](https://github.com/slforspf/API/wiki#authentication) above to learn more.
+ You must replace API_KEY, API_SIGNATURE, and API_EXPIRES with your own values in the header of all private http requests. Refer to the [authentication section](https://apidocs.hollaex.com/?shell#authentication) above to learn more.
 Get User
 Request
 
@@ -739,7 +786,7 @@ curl -X GET
   -H "api-key: $API_KEY"
   -H "api-signature: $API_SIGNATURE"
   -H "api-expires: $API_EXPIRES"
-  "https://app.foruspf.com/api/v2/user"
+  "https://api.hollaex.com/v2/user"
 Response
 
 {
@@ -836,7 +883,7 @@ Response
 This endpoint gets user's information, wallet address as well as his balance.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/user
+GET https://api.hollaex.com/v2/user
 
 Get Balance
 Request
@@ -845,7 +892,7 @@ curl -X GET
   -H "api-key: $API_KEY"
   -H "api-signature: $API_SIGNATURE"
   -H "api-expires: $API_EXPIRES"
-  "https://app.foruspf.com/api/v2/user/balance"
+  "https://api.hollaex.com/v2/user/balance"
 Response
 
 {
@@ -859,7 +906,7 @@ Response
 This endpoint gets a user's balance.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/user/balance
+GET https://api.hollaex.com/v2/user/balance
 
 Get Deposits
 Request
@@ -868,7 +915,7 @@ curl -X GET
   -H "api-key: $API_KEY"
   -H "api-signature: $API_SIGNATURE"
   -H "api-expires: $API_EXPIRES"
-  "https://app.foruspf.com/api/v2/user/deposits"
+  "https://api.hollaex.com/v2/user/deposits"
 Response
 
 {
@@ -898,7 +945,7 @@ Response
 This endpoint displays user's deposits
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/user/deposits
+GET https://api.hollaex.com/v2/user/deposits
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -924,7 +971,7 @@ curl -X GET
   -H "api-key: $API_KEY"
   -H "api-signature: $API_SIGNATURE"
   -H "api-expires: $API_EXPIRES"
-  "https://app.foruspf.com/api/v2/user/withdrawals"
+  "https://api.hollaex.com/v2/user/withdrawals"
 Response
 
 {
@@ -954,7 +1001,7 @@ Response
 This endpoint displays user's withdrawals
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/user/withdrawals
+GET https://api.hollaex.com/v2/user/withdrawals
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -980,7 +1027,7 @@ curl -X GET
   -H "api-key: $API_KEY"
   -H "api-signature: $API_SIGNATURE"
   -H "api-expires: $API_EXPIRES"
-  "https://app.foruspf.com/api/v2/user/withdrawal/fee?symbol=$symbol"
+  "https://api.hollaex.com/v2/user/withdrawal/fee?symbol=$symbol"
 Response
 
 {
@@ -989,7 +1036,7 @@ Response
 This endpoint gets the withdrawal fee for a certain currency
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/user/withdrawal/fee?currency=${currency}
+GET https://api.hollaex.com/v2/user/withdrawal/fee?currency=${currency}
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -1003,7 +1050,7 @@ curl -X POST
   -H "api-expires: $API_EXPIRES"
   -H "Content-Type: application/json"
   -d '{"currency":$currency,"amount":$amount,"address":$address}'
-  "https://app.foruspf.com/api/v2/user/withdrawal"
+  "https://api.hollaex.com/v2/user/withdrawal"
 Response
 
 {
@@ -1018,7 +1065,7 @@ Response
 This endpoint directly creates a withdrawal for the user, only available via HMAC tokens with the withdrawal permission.
 
 HTTP Request
-POST https://app.foruspf.com/api/v2/user/withdrawal
+POST https://api.hollaex.com/v2/user/withdrawal
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -1033,7 +1080,7 @@ curl -X GET
   -H "api-key: $API_KEY"
   -H "api-signature: $API_SIGNATURE"
   -H "api-expires: $API_EXPIRES"
-  "https://app.foruspf.com/api/v2/user/trades"
+  "https://api.hollaex.com/v2/user/trades"
 Response
 
 {
@@ -1054,7 +1101,7 @@ Response
 This endpoint displays user's trades
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/user/trades
+GET https://api.hollaex.com/v2/user/trades
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -1073,7 +1120,7 @@ curl -X GET
   -H "api-key: $API_KEY"
   -H "api-signature: $API_SIGNATURE"
   -H "api-expires: $API_EXPIRES"
-  "https://app.foruspf.com/api/v2/orders"
+  "https://api.hollaex.com/v2/orders"
 Response
 
 {
@@ -1106,7 +1153,7 @@ Response
 This endpoint gets all active orders placed by the user
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/orders
+GET https://api.hollaex.com/v2/orders
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -1126,7 +1173,7 @@ curl -X GET
   -H "api-key: $API_KEY"
   -H "api-signature: $API_SIGNATURE"
   -H "api-expires: $API_EXPIRES"
-  "https://app.foruspf.com/api/v2/order?$order_id"
+  "https://api.hollaex.com/v2/order?$order_id"
 Response
 
 {
@@ -1148,7 +1195,7 @@ Response
 This endpoint gets an order by its id.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/order?order_id=${order_id}
+GET https://api.hollaex.com/v2/order?order_id=${order_id}
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -1162,7 +1209,7 @@ curl -X POST
   -H "api-expires: $API_EXPIRES"
   -H "Content-Type: application/json"
   -d '{"symbol":$symbol,"side":$side,"size":$size,"type":$type,"price":$price}'
-  "https://app.foruspf.com/api/v2/order"
+  "https://api.hollaex.com/v2/order"
 Response
 
 {
@@ -1189,7 +1236,7 @@ Response
 This endpoint places an order for the user
 
 HTTP Request
-POST https://app.foruspf.com/api/v2/order
+POST https://api.hollaex.com/v2/order
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -1209,7 +1256,7 @@ curl -X DELETE
   -H "api-key: $API_KEY"
   -H "api-signature: $API_SIGNATURE"
   -H "api-expires: $API_EXPIRES"
-  "https://app.foruspf.com/api/v2/order/all?symbol=xht-usdt"
+  "https://api.hollaex.com/v2/order/all?symbol=xht-usdt"
 Response
 
 [
@@ -1239,7 +1286,7 @@ Response
 This endpoint cancels all orders of the same currency pair symbol, placed by the user.
 
 HTTP Request
-DELETE https://app.foruspf.com/api/v2/order/all
+DELETE https://api.hollaex.com/v2/order/all
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -1251,7 +1298,7 @@ curl -X GET
   -H "api-key: $API_KEY"
   -H "api-signature: $API_SIGNATURE"
   -H "api-expires: $API_EXPIRES"
-  "https://app.foruspf.com/api/v2/order?order_id=$order_id"
+  "https://api.hollaex.com/v2/order?order_id=$order_id"
 Response
 
 {
@@ -1278,18 +1325,18 @@ Response
 This endpoint cancels an order by getting its id
 
 HTTP Request
-DELETE https://app.foruspf.com/api/v2/order?order_id=${order_id}
+DELETE https://api.hollaex.com/v2/order?order_id=${order_id}
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
 order_id	string	Required	Specific order unique Id
 TradingView
-Forus Platform fully supports the TradingView UDF API.
+HollaEx fully supports the TradingView UDF API.
 
 Config
 Request
 
-curl -X GET "https://app.foruspf.com/api/v2/udf/config"
+curl -X GET "https://api.hollaex.com/v2/udf/config"
 Response
 
 {
@@ -1305,12 +1352,12 @@ Response
 This endpoint retrieves the TradingView UDF config.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/udf/config
+GET https://api.hollaex.com/v2/udf/config
 
 History
 Request
 
-curl -X GET "https://app.foruspf.com/api/v2/udf/history?symbol=xht-usdt&resolution=1D&from=1551663947&to=1582768007"
+curl -X GET "https://api.hollaex.com/v2/udf/history?symbol=xht-usdt&resolution=1D&from=1551663947&to=1582768007"
 Response
 
 {
@@ -1324,7 +1371,7 @@ Response
 This endpoint retrieves the TradigView UDF history HOLCV.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/udf/history?symbol=${symbol}&resolution=${resolution}&from=${from}&to=${to}
+GET https://api.hollaex.com/v2/udf/history?symbol=${symbol}&resolution=${resolution}&from=${from}&to=${to}
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -1335,13 +1382,13 @@ to	string	Required	Ending UNIX timestamp
 Symbols
 Request
 
-curl -X GET "https://app.foruspf.com/api/v2/udf/symbols?symbol=xht-usdt"
+curl -X GET "https://api.hollaex.com/v2/udf/symbols?symbol=xht-usdt"
 Response
 
 {
     "name": "bitHolla",
     "ticker": "xht-usdt",
-    "exchange": "Forus Platform",
+    "exchange": "HollaEx",
     "has_intraday": true,
     "has_daily": true,
     "has_weekly_and_monthly": true,
@@ -1354,13 +1401,13 @@ Response
 This endpoint retrieves system a TradingView UDF symbol.
 
 HTTP Request
-GET https://app.foruspf.com/api/v2/udf/symbols?symbol=${symbol}
+GET https://api.hollaex.com/v2/udf/symbols?symbol=${symbol}
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
 symbol	string	Required	The currency pair symbol (xht-usdt, etc.)
 Websocket
-Connection to public and private channels are available through the path https://app.foruspf.com/api/stream. Forus Platform Exchanges can be connected to using any websocket libraries.
+Connection to public and private channels are available through the path https://api.hollaex.com/stream. HollaEx Exchanges can be connected to using any websocket libraries. For this documentation, we will use the library [ws](https://apidocs.hollaex.com/'https://github.com/websockets/ws').
 
 Connecting
 Connection
@@ -1369,13 +1416,13 @@ Connection
     const WebSocket = require('ws');
 
     // Public
-    const client = new WebSocket('https://app.foruspf.com/api/stream');
+    const client = new WebSocket('https://api.hollaex.com/stream');
 
     // Private Bearer
-    const client = new WebSocket(`https://app.foruspf.com/api/stream?authorization=Bearer%20${TOKEN}`);
+    const client = new WebSocket(`https://api.hollaex.com/stream?authorization=Bearer%20${TOKEN}`);
 
     // Private HMAC
-    const client = new WebSocket(`https://app.foruspf.com/api/stream?api-key=${API-KEY}&api-signature=${API-SIGNATURE}&api-expires=${API-EXPIRES}`);
+    const client = new WebSocket(`https://api.hollaex.com/stream?api-key=${API-KEY}&api-signature=${API-SIGNATURE}&api-expires=${API-EXPIRES}`);
 
     client.on('open', () => {
         // Ping message to keep connection alive
@@ -1388,12 +1435,12 @@ Connection
         })
     }, 30000);
 
-Connection for public events does not require authentication while private events do. Users can use Bearer or HMAC authentication. For HMAC, the method is CONNECT and the path is /stream. Refer to the [Authentication](https://github.com/slforspf/API/wiki#authentication) section for more information on HMAC-SHA256.
+Connection for public events does not require authentication while private events do. Users can use Bearer or HMAC authentication. For HMAC, the method is CONNECT and the path is /stream. Refer to the [Authentication](https://apidocs.hollaex.com/'#Authentication') section for more information on HMAC-SHA256.
 
 Websocket connections will disconnect if a message is not sent within one minute. To keep a connection alive, you can sent a ping message every ~30 seconds.
 
 PATH
-https://app.foruspf.com/api/stream
+https://api.hollaex.com/stream
 
 PARAMETERS
 Parameter	Type	Required/Optional	Description
@@ -1669,8 +1716,8 @@ wallet
 }
 
 Errors
-List of http request errors you might get from Forus Platform.
-The Forus Platform API uses the following error codes:
+List of http request errors you might get from HollaEx.
+The HollaEx API uses the following error codes:
 
 Error Code	Meaning
 400	Bad Request -- Your request is invalid.
