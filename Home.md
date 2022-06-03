@@ -3,7 +3,7 @@
 <p>All shell commands are CURL. You can read more about CURL <a href="https://curl.haxx.se/">here</a>.</p>
 </blockquote>
 
-<p>HollaEx provides a complete RESTful API for developers which allows full access to all the functionalities on the exchange. HollaEx also support websocket for real-time updates.</p>
+<p>Forus Platform provides a complete RESTful API for developers which allows full access to all the functionalities on the exchange. Forus Platform also support websocket for real-time updates.</p>
 
 <p>These endpoints are categorized into public and private. Public endpoints allow you to access public information such as price ticker, orderbook etc while private endpoints require authentication and allow you to get your balance, active orders as well as placing orders.</p>
 
@@ -23,26 +23,26 @@ curl <span class="nt">-X</span> POST
 <p>Make sure to replace <code>$API_KEY</code>, <code>$API_SIGNATURE</code>, and <code>$API_EXPIRES</code> with your own key, signature, and expires values.</p>
 </blockquote>
 
-<p>HollaEx uses HMAC-SHA256 authentication for private user access to the API. HMAC-SHA256 takes a string and secret key (your <code>api-secret</code>) and outputs an encoded signature (your <code>api-signature</code>). The string being encoded should follow the format <code>${METHOD}${PATH}${api-expires}</code>, where <code>METHOD</code> is the HTTP method of the request, <code>PATH</code> is the path of the request, and <code>api-expires</code> is a unix timestamp indicating when the request expires. If the request includes a body, the JSON body object should be appended to the string being encoded e.g. <code>${METHOD}${PATH}${api-expires}${JSON_BODY}</code>. You can use an online <a href="https://www.freeformatter.com/hmac-generator.html">HMAC generator</a> to generate the signature.</p>
+<p>Forus Platform uses HMAC-SHA256 authentication for private user access to the API. HMAC-SHA256 takes a string and secret key (your <code>api-secret</code>) and outputs an encoded signature (your <code>api-signature</code>). The string being encoded should follow the format <code>${METHOD}${PATH}${api-expires}</code>, where <code>METHOD</code> is the HTTP method of the request, <code>PATH</code> is the path of the request, and <code>api-expires</code> is a unix timestamp indicating when the request expires. If the request includes a body, the JSON body object should be appended to the string being encoded e.g. <code>${METHOD}${PATH}${api-expires}${JSON_BODY}</code>. You can use an online <a href="https://www.freeformatter.com/hmac-generator.html">HMAC generator</a> to generate the signature.</p>
 
 <p>Examples of strings being encoded:</p>
 
 <ul>
-<li><code>GET</code> request to <code>https://api.hollaex.com/v2/user/balance</code> that expires at <code>1575516146</code>
+<li><code>GET</code> request to <code>https://app.foruspf.com/api/v2/user/balance</code> that expires at <code>1575516146</code>
 
 <ul>
 <li><code>GET/v2/user/balance1575516146</code></li>
 </ul></li>
-<li><code>POST</code> request to <code>https://api.hollaex.com/v2/order</code> that expires at <code>1575516146</code> with body <code>{"symbol":"btc-usdt","side":"buy","size":0.001,"type":"market"}</code>
+<li><code>POST</code> request to <code>https://app.foruspf.com/api/v2/order</code> that expires at <code>1575516146</code> with body <code>{"symbol":"btc-usdt","side":"buy","size":0.001,"type":"market"}</code>
 
 <ul>
 <li><code>POST/v2/order1583284849{"symbol":"btc-usdt","side":"buy","size":0.001,"type":"market"}</code></li>
 </ul></li>
 </ul>
 
-<p>You can register for a new HollaEx <code>api-key</code> and <code>api-secret</code> in the <a href="https://pro.hollaex.com/security">security section</a> of hollaex.com.</p>
+<p>You can register for a new Forus Platform <code>api-key</code> and <code>api-secret</code> in the <a href="https://pro.hollaex.com/security">security section</a> of hollaex.com.</p>
 
-<p>HollaEx expects <code>api-key</code>, <code>api-signature</code>, and <code>api-expires</code> to be included in all Private API requests to the server in the request header with the following format:</p>
+<p>Forus Platform expects <code>api-key</code>, <code>api-signature</code>, and <code>api-expires</code> to be included in all Private API requests to the server in the request header with the following format:</p>
 <div class="highlight"><pre class="highlight plaintext"><code>api-key: &lt;API_KEY&gt;
 api-signature: &lt;API_SIGNATURE&gt;
 api-expires: &lt;API_EXPIRES&gt;
@@ -51,36 +51,36 @@ api-expires: &lt;API_EXPIRES&gt;
 You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API_EXPIRES</code> with your own values.
 </aside>
 <h1 id="api-client-libraries">API Client Libraries</h1>
-<p>Client libraries make it simple to utilize our API. Currently, there are two libraries for HollaEx that support three languages:</p>
+<p>Client libraries make it simple to utilize our API. Currently, there are two libraries for Forus Platform that support three languages:</p>
 
 <ul>
-<li><a href="https://github.com/bitholla/hollaex-node-lib">HollaEx Node Library</a> - Our official library that supports Node.js. Connects to both our API and websocket.</li>
+<li><a href="https://github.com/bitholla/hollaex-node-lib">Forus Platform Node Library</a> - Our official library that supports Node.js. Connects to both our API and websocket.</li>
 <li><a href="https://ccxt.trade/">CCXT</a> - An authorized library that supports Node.js, PHP, and Python. Connects to our API.</li>
 </ul>
 <h1 id="public">Public</h1><h2 id="health">Health</h2>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/health"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/health"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
 </blockquote>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forus Platform"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.1.0"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hollaex.com"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.foruspf.com/api"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"basePath"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/v2"</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves the exchange's basic information and checks its health.</p>
 <h3 id="http-request">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/health</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/health</code></p>
 <h2 id="constants">Constants</h2>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/constants"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/constants"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -89,7 +89,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
     </span><span class="nl">"coins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"xht"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
             </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"fullname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx Token"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fullname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forus Platform Token"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
             </span><span class="nl">"verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -110,7 +110,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
             </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"blockchain"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eth"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"standard"</span><span class="p">:</span><span class="w"> </span><span class="s2">"erc-20"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forus Platform"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"withdrawal_fees"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
                 </span><span class="nl">"eth"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"trx"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
@@ -140,7 +140,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
             </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"blockchain"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eth,trx"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"standard"</span><span class="p">:</span><span class="w"> </span><span class="s2">"erc-20"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forus Platform"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"withdrawal_fees"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
             </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
         </span><span class="p">},</span><span class="w">
@@ -173,12 +173,12 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint retrieves system information for coins and pairs.</p>
 <h3 id="http-request-2">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/constants</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/constants</code></p>
 <h2 id="kit">Kit</h2>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/kit"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/kit"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -188,12 +188,12 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
     </span><span class="nl">"color"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
     </span><span class="nl">"icons"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
     </span><span class="nl">"links"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
-    </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forus Platform"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"captcha"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"site_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="nl">"strings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
-    </span><span class="nl">"api_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"api_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forus Platform"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"defaults"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"theme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dark"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="w">
@@ -203,8 +203,8 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
         </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"full"</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="nl">"user_meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
-    </span><span class="nl">"logo_image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://bitholla-sandbox.s3.ap-northeast-2.amazonaws.com/exchange/Sandbox_HollaEx/EXCHANGE_LOGO__dark.png"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx is a global cryptocurrency exchange for professional trading built based on HollaEx Kit technology developed and managed by bitHolla. Not only it is open for trading but it also allows businesses and individuals to branch out and create their own exchange based on it in the HollaEx Network. HollaEx Token (XHT) is the native token of HollaEx Network used as a collateral among exchanges."</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"logo_image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://bitholla-sandbox.s3.ap-northeast-2.amazonaws.com/exchange/Sandbox_Forus Platform/EXCHANGE_LOGO__dark.png"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forus Platform is a global cryptocurrency exchange for professional trading built based on Forus Platform Kit technology developed and managed by bitHolla. Not only it is open for trading but it also allows businesses and individuals to branch out and create their own exchange based on it in the Forus Platform Network. Forus Platform Token (XHT) is the native token of Forus Platform Network used as a collateral among exchanges."</span><span class="p">,</span><span class="w">
     </span><span class="nl">"injected_html"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
     </span><span class="nl">"injected_values"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
     </span><span class="nl">"native_currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
@@ -213,9 +213,9 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
     </span><span class="nl">"new_user_is_activated"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"email_verification_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forus Platform"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hollaex.com"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app.foruspf.com/api"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"is_trial"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
         </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-10-05T06:46:27.272Z"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"expiry"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-04T06:46:27.000Z"</span><span class="p">,</span><span class="w">
@@ -230,12 +230,12 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint retrieves system kit configurations for the client.</p>
 <h3 id="http-request-3">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/kit</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/kit</code></p>
 <h2 id="tiers">Tiers</h2>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/tiers"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/tiers"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -300,12 +300,12 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint retrieves system tier levels for users.</p>
 <h3 id="http-request-4">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/tiers</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/tiers</code></p>
 <h2 id="ticker">Ticker</h2>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/ticker?symbol=xht-usdt"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/ticker?symbol=xht-usdt"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -322,7 +322,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint retrieves ticker information for a pair.</p>
 <h3 id="http-request-5">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/ticker?symbol=${symbol}</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/ticker?symbol=${symbol}</code></p>
 <h3 id="parameters">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -343,7 +343,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/tickers"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/tickers"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -364,12 +364,12 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint retrieves ticker information for all pairs.</p>
 <h3 id="http-request-6">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/tickers</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/tickers</code></p>
 <h2 id="orderbook">Orderbook</h2>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/orderbook?symbol=xht-usdt"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/orderbook?symbol=xht-usdt"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -399,7 +399,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint retrieves 10 level bids and 10 level asks of the orderbook for a symbol.</p>
 <h3 id="http-request-7">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/orderbook?symbol=${symbol}</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/orderbook?symbol=${symbol}</code></p>
 <h3 id="parameters-2">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -420,7 +420,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/orderbooks"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/orderbooks"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -441,12 +441,12 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint retrieves 10 level bids and 10 level asks of the orderbook for all symbols.</p>
 <h3 id="http-request-8">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/orderbooks</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/orderbooks</code></p>
 <h2 id="trades">Trades</h2>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/trades?symbol=xht-usdt"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/trades?symbol=xht-usdt"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -477,7 +477,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint retrieves the last 30 trades.</p>
 <h3 id="http-request-9">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/trades</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/trades</code></p>
 <h3 id="parameters-3">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -498,7 +498,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/chart?symbol=xht-usdt&amp;resolution=1D&amp;from=1616987453&amp;to=1619579513"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/chart?symbol=xht-usdt&amp;resolution=1D&amp;from=1616987453&amp;to=1619579513"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -527,7 +527,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint retrieves a trading pair's trade history HOLCV.</p>
 <h3 id="http-request-10">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/chart?symbol=${symbol}&amp;resolution=${resolution}&amp;from=${from}&amp;to=${to}</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/chart?symbol=${symbol}&amp;resolution=${resolution}&amp;from=${from}&amp;to=${to}</code></p>
 <h3 id="parameters-4">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -566,7 +566,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/charts?resolution=1D&amp;from=1551663947&amp;to=1582768007"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/charts?resolution=1D&amp;from=1551663947&amp;to=1582768007"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -608,7 +608,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint retrieves trade history HOLCV for all pairs.</p>
 <h3 id="http-request-11">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/charts?resolution=${resolution}&amp;from=${from}&amp;to=${to}</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/charts?resolution=${resolution}&amp;from=${from}&amp;to=${to}</code></p>
 <h3 id="parameters-5">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -649,7 +649,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://api.hollaex.com/v2/user"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/user"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -748,7 +748,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint gets user's information, wallet address as well as his balance.</p>
 <h3 id="http-request-12">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/user</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/user</code></p>
 <h2 id="get-balance">Get Balance</h2>
 <blockquote>
 <p>Request</p>
@@ -757,7 +757,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://api.hollaex.com/v2/user/balance"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/user/balance"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -773,7 +773,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint gets a user's balance.</p>
 <h3 id="http-request-13">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/user/balance</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/user/balance</code></p>
 <h2 id="get-deposits">Get Deposits</h2>
 <blockquote>
 <p>Request</p>
@@ -782,7 +782,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://api.hollaex.com/v2/user/deposits"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/user/deposits"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -814,7 +814,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint displays user's deposits</p>
 <h3 id="http-request-14">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/user/deposits</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/user/deposits</code></p>
 <h3 id="parameters-6">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -923,7 +923,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://api.hollaex.com/v2/user/withdrawals"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/user/withdrawals"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -955,7 +955,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint displays user's withdrawals</p>
 <h3 id="http-request-15">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/user/withdrawals</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/user/withdrawals</code></p>
 <h3 id="parameters-7">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1064,7 +1064,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://api.hollaex.com/v2/user/withdrawal/fee?symbol=</span><span class="nv">$symbol</span><span class="s2">"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/user/withdrawal/fee?symbol=</span><span class="nv">$symbol</span><span class="s2">"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1075,7 +1075,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </span></code></pre></div>
 <p>This endpoint gets the withdrawal fee for a certain currency</p>
 <h3 id="http-request-16">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/user/withdrawal/fee?currency=${currency}</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/user/withdrawal/fee?currency=${currency}</code></p>
 <h3 id="parameters-8">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1102,7 +1102,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span>
   <span class="nt">-d</span> <span class="s1">'{"currency":$currency,"amount":$amount,"address":$address}'</span>
-  <span class="s2">"https://api.hollaex.com/v2/user/withdrawal"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/user/withdrawal"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1120,7 +1120,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <p>This endpoint directly creates a withdrawal for the user, only available via
 HMAC tokens with the withdrawal permission.</p>
 <h3 id="http-request-17">HTTP Request</h3>
-<p><code>POST https://api.hollaex.com/v2/user/withdrawal</code></p>
+<p><code>POST https://app.foruspf.com/api/v2/user/withdrawal</code></p>
 <h3 id="parameters-9">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1163,7 +1163,7 @@ HMAC tokens with the withdrawal permission.</p>
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://api.hollaex.com/v2/user/trades"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/user/trades"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1186,7 +1186,7 @@ HMAC tokens with the withdrawal permission.</p>
 </span></code></pre></div>
 <p>This endpoint displays user's trades</p>
 <h3 id="http-request-18">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/user/trades</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/user/trades</code></p>
 <h3 id="parameters-10">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1253,7 +1253,7 @@ HMAC tokens with the withdrawal permission.</p>
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://api.hollaex.com/v2/orders"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/orders"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1288,7 +1288,7 @@ HMAC tokens with the withdrawal permission.</p>
 </span></code></pre></div>
 <p>This endpoint gets all active orders placed by the user</p>
 <h3 id="http-request-19">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/orders</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/orders</code></p>
 <h3 id="parameters-11">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1361,7 +1361,7 @@ HMAC tokens with the withdrawal permission.</p>
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://api.hollaex.com/v2/order?</span><span class="nv">$order_id</span><span class="s2">"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/order?</span><span class="nv">$order_id</span><span class="s2">"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1385,7 +1385,7 @@ HMAC tokens with the withdrawal permission.</p>
 </span></code></pre></div>
 <p>This endpoint gets an order by its id.</p>
 <h3 id="http-request-20">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/order?order_id=${order_id}</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/order?order_id=${order_id}</code></p>
 <h3 id="parameters-12">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1412,7 +1412,7 @@ HMAC tokens with the withdrawal permission.</p>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span>
   <span class="nt">-d</span> <span class="s1">'{"symbol":$symbol,"side":$side,"size":$size,"type":$type,"price":$price}'</span>
-  <span class="s2">"https://api.hollaex.com/v2/order"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/order"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1441,7 +1441,7 @@ HMAC tokens with the withdrawal permission.</p>
 </span></code></pre></div>
 <p>This endpoint places an order for the user</p>
 <h3 id="http-request-21">HTTP Request</h3>
-<p><code>POST https://api.hollaex.com/v2/order</code></p>
+<p><code>POST https://app.foruspf.com/api/v2/order</code></p>
 <h3 id="parameters-13">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1514,7 +1514,7 @@ HMAC tokens with the withdrawal permission.</p>
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://api.hollaex.com/v2/order/all?symbol=xht-usdt"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/order/all?symbol=xht-usdt"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1546,7 +1546,7 @@ HMAC tokens with the withdrawal permission.</p>
 </span></code></pre></div>
 <p>This endpoint cancels all orders of the same currency pair symbol, placed by the user.</p>
 <h3 id="http-request-22">HTTP Request</h3>
-<p><code>DELETE https://api.hollaex.com/v2/order/all</code></p>
+<p><code>DELETE https://app.foruspf.com/api/v2/order/all</code></p>
 <h3 id="parameters-14">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1571,7 +1571,7 @@ HMAC tokens with the withdrawal permission.</p>
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://api.hollaex.com/v2/order?order_id=</span><span class="nv">$order_id</span><span class="s2">"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/order?order_id=</span><span class="nv">$order_id</span><span class="s2">"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1600,7 +1600,7 @@ HMAC tokens with the withdrawal permission.</p>
 </span></code></pre></div>
 <p>This endpoint cancels an order by getting its id</p>
 <h3 id="http-request-23">HTTP Request</h3>
-<p><code>DELETE https://api.hollaex.com/v2/order?order_id=${order_id}</code></p>
+<p><code>DELETE https://app.foruspf.com/api/v2/order?order_id=${order_id}</code></p>
 <h3 id="parameters-15">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1618,12 +1618,12 @@ HMAC tokens with the withdrawal permission.</p>
 </tr>
 </tbody></table>
 <h1 id="tradingview">TradingView</h1>
-<p>HollaEx fully supports the TradingView UDF API.</p>
+<p>Forus Platform fully supports the TradingView UDF API.</p>
 <h2 id="config">Config</h2>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/udf/config"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/udf/config"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1641,12 +1641,12 @@ HMAC tokens with the withdrawal permission.</p>
 </span></code></pre></div>
 <p>This endpoint retrieves the TradingView UDF config.</p>
 <h3 id="http-request-24">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/udf/config</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/udf/config</code></p>
 <h2 id="history">History</h2>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/udf/history?symbol=xht-usdt&amp;resolution=1D&amp;from=1551663947&amp;to=1582768007"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/udf/history?symbol=xht-usdt&amp;resolution=1D&amp;from=1551663947&amp;to=1582768007"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1662,7 +1662,7 @@ HMAC tokens with the withdrawal permission.</p>
 </span></code></pre></div>
 <p>This endpoint retrieves the TradigView UDF history HOLCV.</p>
 <h3 id="http-request-25">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/udf/history?symbol=${symbol}&amp;resolution=${resolution}&amp;from=${from}&amp;to=${to}</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/udf/history?symbol=${symbol}&amp;resolution=${resolution}&amp;from=${from}&amp;to=${to}</code></p>
 <h3 id="parameters-16">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1701,7 +1701,7 @@ HMAC tokens with the withdrawal permission.</p>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/udf/symbols?symbol=xht-usdt"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/udf/symbols?symbol=xht-usdt"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1709,7 +1709,7 @@ HMAC tokens with the withdrawal permission.</p>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
     </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bitHolla"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"ticker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"exchange"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"exchange"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forus Platform"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"has_intraday"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"has_daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
     </span><span class="nl">"has_weekly_and_monthly"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
@@ -1722,7 +1722,7 @@ HMAC tokens with the withdrawal permission.</p>
 </span></code></pre></div>
 <p>This endpoint retrieves system a TradingView UDF symbol.</p>
 <h3 id="http-request-26">HTTP Request</h3>
-<p><code>GET https://api.hollaex.com/v2/udf/symbols?symbol=${symbol}</code></p>
+<p><code>GET https://app.foruspf.com/api/v2/udf/symbols?symbol=${symbol}</code></p>
 <h3 id="parameters-17">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -1740,7 +1740,7 @@ HMAC tokens with the withdrawal permission.</p>
 </tr>
 </tbody></table>
 <h1 id="websocket">Websocket</h1>
-<p>Connection to public and private channels are available through the path <code>https://api.hollaex.com/stream</code>. HollaEx Exchanges can be connected to using any websocket libraries. For this documentation, we will use the library <a href="https://apidocs.hollaex.com/&#39;https://github.com/websockets/ws&#39;"><code>ws</code></a>.</p>
+<p>Connection to public and private channels are available through the path <code>https://app.foruspf.com/api/stream</code>. Forus Platform Exchanges can be connected to using any websocket libraries. For this documentation, we will use the library <a href="https://apidocs.hollaex.com/&#39;https://github.com/websockets/ws&#39;"><code>ws</code></a>.</p>
 <h2 id="connecting">Connecting</h2>
 <blockquote>
 <p>Connection</p>
@@ -1749,13 +1749,13 @@ HMAC tokens with the withdrawal permission.</p>
     <span class="kd">const</span> <span class="nx">WebSocket</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="dl">'</span><span class="s1">ws</span><span class="dl">'</span><span class="p">);</span>
 
     <span class="c1">// Public</span>
-    <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">WebSocket</span><span class="p">(</span><span class="dl">'</span><span class="s1">https://api.hollaex.com/stream</span><span class="dl">'</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">WebSocket</span><span class="p">(</span><span class="dl">'</span><span class="s1">https://app.foruspf.com/api/stream</span><span class="dl">'</span><span class="p">);</span>
 
     <span class="c1">// Private Bearer</span>
-    <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">WebSocket</span><span class="p">(</span><span class="s2">`https://api.hollaex.com/stream?authorization=Bearer%20</span><span class="p">${</span><span class="nx">TOKEN</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">WebSocket</span><span class="p">(</span><span class="s2">`https://app.foruspf.com/api/stream?authorization=Bearer%20</span><span class="p">${</span><span class="nx">TOKEN</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
 
     <span class="c1">// Private HMAC</span>
-    <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">WebSocket</span><span class="p">(</span><span class="s2">`https://api.hollaex.com/stream?api-key=</span><span class="p">${</span><span class="nx">API</span><span class="o">-</span><span class="nx">KEY</span><span class="p">}</span><span class="s2">&amp;api-signature=</span><span class="p">${</span><span class="nx">API</span><span class="o">-</span><span class="nx">SIGNATURE</span><span class="p">}</span><span class="s2">&amp;api-expires=</span><span class="p">${</span><span class="nx">API</span><span class="o">-</span><span class="nx">EXPIRES</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">WebSocket</span><span class="p">(</span><span class="s2">`https://app.foruspf.com/api/stream?api-key=</span><span class="p">${</span><span class="nx">API</span><span class="o">-</span><span class="nx">KEY</span><span class="p">}</span><span class="s2">&amp;api-signature=</span><span class="p">${</span><span class="nx">API</span><span class="o">-</span><span class="nx">SIGNATURE</span><span class="p">}</span><span class="s2">&amp;api-expires=</span><span class="p">${</span><span class="nx">API</span><span class="o">-</span><span class="nx">EXPIRES</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
 
     <span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="dl">'</span><span class="s1">open</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
         <span class="c1">// Ping message to keep connection alive</span>
@@ -1774,7 +1774,7 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
 
 <p>Websocket connections will disconnect if a message is not sent within one minute. To keep a connection alive, you can sent a <code>ping</code> message every ~30 seconds.</p>
 <h3 id="path">PATH</h3>
-<p><code>https://api.hollaex.com/stream</code></p>
+<p><code>https://app.foruspf.com/api/stream</code></p>
 <h3 id="parameters-18">PARAMETERS</h3>
 <table><thead>
 <tr>
@@ -2159,10 +2159,10 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
 
 </span></code></pre></div><h1 id="errors">Errors</h1>
 <aside class="dangers">
-List of http request errors you might get from HollaEx.
+List of http request errors you might get from Forus Platform.
 </aside>
 
-<p>The HollaEx API uses the following error codes:</p>
+<p>The Forus Platform API uses the following error codes:</p>
 
 <table><thead>
 <tr>
