@@ -40,7 +40,7 @@ curl <span class="nt">-X</span> POST
 </ul></li>
 </ul>
 
-<p>You can register for a new Forus Platform <code>api-key</code> and <code>api-secret</code> in the <a href="https://pro.hollaex.com/security">security section</a> of hollaex.com.</p>
+<p>You can register for a new Forus Platform <code>api-key</code> and <code>api-secret</code> in the <a href="https://app.foruspf.com/security">security section</a> of app.foruspf.com.</p>
 
 <p>Forus Platform expects <code>api-key</code>, <code>api-signature</code>, and <code>api-expires</code> to be included in all Private API requests to the server in the request header with the following format:</p>
 <div class="highlight"><pre class="highlight plaintext"><code>api-key: &lt;API_KEY&gt;
@@ -110,14 +110,12 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
         </span><span class="nl">"withdrawal_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
         </span><span class="nl">"fees"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
             </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-                </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"xmr-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"eth-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"btc-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"eth-btc"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w">
             </span><span class="p">},</span><span class="w">
             </span><span class="nl">"taker"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-                </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"xmr-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"eth-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"btc-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
@@ -137,14 +135,12 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
         </span><span class="nl">"withdrawal_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
         </span><span class="nl">"fees"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
             </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-                </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"xmr-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"eth-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"btc-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"eth-btc"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
             </span><span class="p">},</span><span class="w">
             </span><span class="nl">"taker"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-                </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"xmr-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"eth-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"btc-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
@@ -165,7 +161,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/ticker?symbol=xht-usdt"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/ticker?symbol=fors-usdt"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -196,7 +192,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <td>symbol</td>
 <td>string</td>
 <td>Required</td>
-<td>The currency pair symbol (xht-usdt)</td>
+<td>The currency pair symbol (fors-usdt)</td>
 </tr>
 </tbody></table>
 <h2 id="tickers">Tickers</h2>
@@ -209,7 +205,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <p>Response</p>
 </blockquote>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-    </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"fors-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-04-27T03:05:41.012Z"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
         </span><span class="nl">"close"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
@@ -217,7 +213,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
         </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
         </span><span class="nl">"last"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
         </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mf">18653.3</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="w">
+        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="err">...</span><span class="w">
 </span><span class="p">}</span><span class="w">
@@ -229,13 +225,13 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/orderbook?symbol=xht-usdt"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/orderbook?symbol=fors-usdt"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
 </blockquote>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-    </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"fors-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"bids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
             </span><span class="p">[</span><span class="mf">0.212</span><span class="p">,</span><span class="mi">8</span><span class="p">],</span><span class="w">
             </span><span class="p">[</span><span class="mf">0.21</span><span class="p">,</span><span class="mi">5</span><span class="p">],</span><span class="w">
@@ -273,7 +269,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <td>symbol</td>
 <td>string</td>
 <td>Required</td>
-<td>The currency pair symbol (xht-usdt, etc.)</td>
+<td>The currency pair symbol (fors-usdt, etc.)</td>
 </tr>
 </tbody></table>
 <h2 id="orderbooks">Orderbooks</h2>
@@ -286,7 +282,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <p>Response</p>
 </blockquote>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-    </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"fors-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"bids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
         </span><span class="nl">"asks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
         </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-02T21:36:29.395Z"</span><span class="w">
@@ -306,13 +302,13 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/trades?symbol=xht-usdt"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/trades?symbol=fors-usdt"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
 </blockquote>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-    </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="nl">"fors-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
         </span><span class="p">{</span><span class="w">
             </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
             </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
@@ -351,14 +347,14 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <td>symbol</td>
 <td>string</td>
 <td>Optional</td>
-<td>The currency pair symbol (xht-usdt, etc.)</td>
+<td>The currency pair symbol (fors-usdt, etc.)</td>
 </tr>
 </tbody></table>
 <h2 id="chart">Chart</h2>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/chart?symbol=xht-usdt&amp;resolution=1D&amp;from=1616987453&amp;to=1619579513"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/chart?symbol=fors-usdt&amp;resolution=1D&amp;from=1616987453&amp;to=1619579513"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -370,7 +366,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
         </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.21</span><span class="p">,</span><span class="w">
         </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w">
         </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.21</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mf">204.2</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="p">{</span><span class="w">
@@ -379,7 +375,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
         </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w">
         </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w">
         </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mf">437.8</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="err">...</span><span class="w">
@@ -432,14 +428,14 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <p>Response</p>
 </blockquote>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-    </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="nl">"fors-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
         </span><span class="p">{</span><span class="w">
             </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-01-01T00:00:00.000Z"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"close"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
             </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.23</span><span class="p">,</span><span class="w">
             </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
             </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.23</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mi">13538</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="p">{</span><span class="w">
@@ -448,7 +444,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
             </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
             </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
             </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mi">54</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="p">{</span><span class="w">
@@ -457,7 +453,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
             </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.201</span><span class="p">,</span><span class="w">
             </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
             </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mi">25982</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="err">...</span><span class="w">
@@ -499,7 +495,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </tbody></table>
 <h1 id="private">Private</h1>
 <aside class="notice">
-You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API_EXPIRES</code> with your own values in the header of all private http requests. Refer to the <a href="https://apidocs.hollaex.com/?shell#authentication">authentication section</a> above to learn more.
+You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API_EXPIRES</code> with your own values in the header of all private http requests. Refer to the <a href="https://github.com/slforspf/API/wiki#authentication">authentication section</a> above to learn more.
 </aside>
 <h2 id="get-user">Get User</h2>
 <blockquote>
@@ -580,14 +576,14 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
     </span><span class="nl">"balance"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"usdt_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
         </span><span class="nl">"usdt_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"xht_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"xht_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fors_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fors_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
         </span><span class="err">...</span><span class="p">,</span><span class="w">
         </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-16T05:48:28.014Z"</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="nl">"wallet"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
         </span><span class="p">{</span><span class="w">
-            </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0xb9b424250b1d5025f69d5c099b7a90f0a0a9c275"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eth"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"standard"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -623,8 +619,8 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <p>Response</p>
 </blockquote>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-    </span><span class="nl">"xht_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"xht_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fors_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fors_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="nl">"usdt_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="nl">"usdt_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="err">...</span><span class="w">
@@ -829,7 +825,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <td>currency</td>
 <td>string</td>
 <td>Optional</td>
-<td>The currency pair symbol (xht-usdt)</td>
+<td>The currency pair symbol (fors-usdt)</td>
 </tr>
 <tr>
 <td>limit</td>
@@ -949,7 +945,7 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 <td>currency</td>
 <td>string</td>
 <td>Required</td>
-<td>The desired currency e.g. xht</td>
+<td>The desired currency e.g. fors</td>
 </tr>
 </tbody></table>
 <h2 id="withdrawal">Withdrawal</h2>
@@ -972,9 +968,9 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
     </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w">
     </span><span class="nl">"transaction_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"d696dd5d-3226-4662-8d86-3da3d8eb68ff"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="w">
+    </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors"</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint directly creates a withdrawal for the user, only available via
@@ -994,7 +990,7 @@ HMAC tokens with the withdrawal permission.</p>
 <td>currency</td>
 <td>string</td>
 <td>Required</td>
-<td>The desired currency e.g. xht</td>
+<td>The desired currency e.g. fors</td>
 </tr>
 <tr>
 <td>amount</td>
@@ -1033,7 +1029,7 @@ HMAC tokens with the withdrawal permission.</p>
     </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
         </span><span class="p">{</span><span class="w">
             </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sell"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
             </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.15</span><span class="p">,</span><span class="w">
             </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-15T07:34:34.203Z"</span><span class="p">,</span><span class="w">
@@ -1124,7 +1120,7 @@ HMAC tokens with the withdrawal permission.</p>
         </span><span class="p">{</span><span class="w">
             </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sell"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
             </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
             </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -1229,7 +1225,7 @@ HMAC tokens with the withdrawal permission.</p>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
     </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sell"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
     </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -1280,7 +1276,7 @@ HMAC tokens with the withdrawal permission.</p>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
     </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
-    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sell"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
     </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
@@ -1315,7 +1311,7 @@ HMAC tokens with the withdrawal permission.</p>
 <td>symbol</td>
 <td>string</td>
 <td>Required</td>
-<td>The currency pair symbol (xht-usdt)</td>
+<td>The currency pair symbol (fors-usdt)</td>
 </tr>
 <tr>
 <td>side</td>
@@ -1374,7 +1370,7 @@ HMAC tokens with the withdrawal permission.</p>
   <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
   <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
-  <span class="s2">"https://app.foruspf.com/api/v2/order/all?symbol=xht-usdt"</span>
+  <span class="s2">"https://app.foruspf.com/api/v2/order/all?symbol=fors-usdt"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1388,7 +1384,7 @@ HMAC tokens with the withdrawal permission.</p>
         </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
         </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T03:04:59.607Z"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T03:05:02.945Z"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
         </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"canceled"</span><span class="p">,</span><span class="w">
@@ -1444,12 +1440,12 @@ HMAC tokens with the withdrawal permission.</p>
     </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
     </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T03:07:36.244Z"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T03:07:52.683Z"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
     </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
     </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"canceled"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
     </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"fee_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -1506,7 +1502,7 @@ HMAC tokens with the withdrawal permission.</p>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/udf/history?symbol=xht-usdt&amp;resolution=1D&amp;from=1551663947&amp;to=1582768007"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/udf/history?symbol=fors-usdt&amp;resolution=1D&amp;from=1551663947&amp;to=1582768007"</span>
 </code></pre></div>
 <blockquote>
 <p>Response</p>
@@ -1536,7 +1532,7 @@ HMAC tokens with the withdrawal permission.</p>
 <td>symbol</td>
 <td>string</td>
 <td>Required</td>
-<td>The currency pair symbol (xht-usdt, etc.)</td>
+<td>The currency pair symbol (fors-usdt, etc.)</td>
 </tr>
 <tr>
 <td>resolution</td>
@@ -1561,25 +1557,9 @@ HMAC tokens with the withdrawal permission.</p>
 <blockquote>
 <p>Request</p>
 </blockquote>
-<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/udf/symbols?symbol=xht-usdt"</span>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/udf/symbols?symbol=fors-usdt"</span>
 </code></pre></div>
-<blockquote>
-<p>Response</p>
-</blockquote>
-<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bitHolla"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"ticker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"exchange"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Forus Platform"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"has_intraday"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"has_daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"has_weekly_and_monthly"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"session"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24x7"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"regular_session"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24x7"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"pricescale"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"volume_precision"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"has_empty_bars"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div>
+
 <p>This endpoint retrieves system a TradingView UDF symbol.</p>
 <h3 id="http-request-26">HTTP Request</h3>
 <p><code>GET https://app.foruspf.com/api/v2/udf/symbols?symbol=${symbol}</code></p>
@@ -1596,11 +1576,11 @@ HMAC tokens with the withdrawal permission.</p>
 <td>symbol</td>
 <td>string</td>
 <td>Required</td>
-<td>The currency pair symbol (xht-usdt, etc.)</td>
+<td>The currency pair symbol (fors-usdt, etc.)</td>
 </tr>
 </tbody></table>
 <h1 id="websocket">Websocket</h1>
-<p>Connection to public and private channels are available through the path <code>https://app.foruspf.com/api/stream</code>. Forus Platform Exchanges can be connected to using any websocket libraries. For this documentation, we will use the library <a href="https://apidocs.hollaex.com/&#39;https://github.com/websockets/ws&#39;"><code>ws</code></a>.</p>
+<p>Connection to public and private channels are available through the path <code>https://app.foruspf.com/api/stream</code>. Forus Platform Exchanges can be connected to using any websocket libraries. For this documentation, we will use the library <a href="https://github.com/slforspf/API/wiki#authentication"><code>ws</code></a>.</p>
 <h2 id="connecting">Connecting</h2>
 <blockquote>
 <p>Connection</p>
@@ -1630,7 +1610,7 @@ HMAC tokens with the withdrawal permission.</p>
 
 </code></pre></div>
 <p>Connection for public events does not require authentication while private events do. Users can use Bearer or HMAC authentication.
-For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code>. Refer to the <a href="https://apidocs.hollaex.com/&#39;#Authentication&#39;">Authentication</a> section for more information on HMAC-SHA256.</p>
+For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code>. Refer to the <a href="https://github.com/slforspf/API/wiki#authentication">Authentication</a> section for more information on HMAC-SHA256.</p>
 
 <p>Websocket connections will disconnect if a message is not sent within one minute. To keep a connection alive, you can sent a <code>ping</code> message every ~30 seconds.</p>
 <h3 id="path">PATH</h3>
@@ -1770,11 +1750,11 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
 </thead><tbody>
 <tr>
 <td>orderbook</td>
-<td>Notification with orderbook symbol and data update. To subscribe to a specific pair, you can pass the pair after a colon. Ex: <code>orderbook:xht-usdt</code>.</td>
+<td>Notification with orderbook symbol and data update. To subscribe to a specific pair, you can pass the pair after a colon. Ex: <code>orderbook:fors-usdt</code>.</td>
 </tr>
 <tr>
 <td>trades</td>
-<td>Notification with trade data. To subscribe to a specific pair, you can pass the pair after a colon. Ex: <code>trades:xht-usdt</code>.</td>
+<td>Notification with trade data. To subscribe to a specific pair, you can pass the pair after a colon. Ex: <code>trades:fors-usdt</code>.</td>
 </tr>
 </tbody></table>
 <h2 id="public-updates">Public Updates</h2>
@@ -1785,7 +1765,7 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
 </span><span class="p">{</span><span class="w">
     </span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"orderbook"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partial"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"bids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
             </span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">],</span><span class="w">
@@ -1808,7 +1788,7 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
 </span><span class="p">{</span><span class="w">
     </span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"trade"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partial"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
         </span><span class="p">{</span><span class="w">
             </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.012</span><span class="p">,</span><span class="w">
@@ -1881,7 +1861,7 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
         </span><span class="p">{</span><span class="w">
             </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7d3d9545-b7e6-4e7f-84a0-a39efa4cb173"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
             </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
@@ -1889,7 +1869,7 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
             </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
             </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
             </span><span class="nl">"fee_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
                 </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
@@ -1907,12 +1887,12 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
     </span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"insert"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
         </span><span class="p">{</span><span class="w">
             </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7d3d9545-b7e6-4e7f-84a0-a39efa4cb173"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
             </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
@@ -1920,7 +1900,7 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
             </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
             </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
             </span><span class="nl">"fee_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
                 </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
@@ -1939,12 +1919,12 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
     </span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"insert"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
         </span><span class="p">{</span><span class="w">
             </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7d3d9545-b7e6-4e7f-84a0-a39efa4cb173"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors-usdt"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
             </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
@@ -1952,7 +1932,7 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
             </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
             </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fors"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
             </span><span class="nl">"fee_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
                 </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
@@ -2003,8 +1983,8 @@ For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code
     </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"usdt_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
         </span><span class="nl">"usdt_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"xht_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"xht_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fors_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fors_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
         </span><span class="nl">"xmr_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
         </span><span class="nl">"xmr_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
         </span><span class="nl">"btc_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
