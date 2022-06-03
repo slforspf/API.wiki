@@ -1,1461 +1,2203 @@
-Introduction
-All shell commands are CURL. You can read more about CURL here.
-
-HollaEx provides a complete RESTful API for developers which allows full access to all the functionalities on the exchange. HollaEx also support websocket for real-time updates.
-
-These endpoints are categorized into public and private. Public endpoints allow you to access public information such as price ticker, orderbook etc while private endpoints require authentication and allow you to get your balance, active orders as well as placing orders.
-
-We have language bindings in Shell with CURL and you can view code examples in the dark area on the right.
-
-Authentication
-To authorize, use this code:
-
-# With shell, you can just pass the correct header with each request
-curl -X POST
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "api_endpoint_here"
-Make sure to replace $API_KEY, $API_SIGNATURE, and $API_EXPIRES with your own key, signature, and expires values.
-
-HollaEx uses HMAC-SHA256 authentication for private user access to the API. HMAC-SHA256 takes a string and secret key (your api-secret) and outputs an encoded signature (your api-signature). The string being encoded should follow the format ${METHOD}${PATH}${api-expires}, where METHOD is the HTTP method of the request, PATH is the path of the request, and api-expires is a unix timestamp indicating when the request expires. If the request includes a body, the JSON body object should be appended to the string being encoded e.g. ${METHOD}${PATH}${api-expires}${JSON_BODY}. You can use an online HMAC generator to generate the signature.
-
-Examples of strings being encoded:
-
-GET request to https://api.hollaex.com/v2/user/balance that expires at 1575516146
-GET/v2/user/balance1575516146
-POST request to https://api.hollaex.com/v2/order that expires at 1575516146 with body {"symbol":"btc-usdt","side":"buy","size":0.001,"type":"market"}
-POST/v2/order1583284849{"symbol":"btc-usdt","side":"buy","size":0.001,"type":"market"}
-You can register for a new HollaEx api-key and api-secret in the security section of hollaex.com.
-
-HollaEx expects api-key, api-signature, and api-expires to be included in all Private API requests to the server in the request header with the following format:
-
-api-key: <API_KEY>
-api-signature: <API_SIGNATURE>
-api-expires: <API_EXPIRES>
- You must replace API_KEY, API_SIGNATURE, and API_EXPIRES with your own values.
-API Client Libraries
-Client libraries make it simple to utilize our API. Currently, there are two libraries for HollaEx that support three languages:
-
-HollaEx Node Library - Our official library that supports Node.js. Connects to both our API and websocket.
-CCXT - An authorized library that supports Node.js, PHP, and Python. Connects to our API.
-Public
-Health
-Request
-
-curl -X GET "https://api.hollaex.com/v2/health"
-Response
-
-{
-    "name": "HollaEx",
-    "version": "2.1.0",
-    "host": "https://api.hollaex.com",
-    "basePath": "/v2"
-}
-This endpoint retrieves the exchange's basic information and checks its health.
-
-HTTP Request
-GET https://api.hollaex.com/v2/health
-
-Constants
-Request
-
-curl -X GET "https://api.hollaex.com/v2/constants"
-Response
-
-{
-    "coins": {
-        "xht": {
-            "id": 1,
-            "fullname": "HollaEx Token",
-            "symbol": "xht",
-            "active": true,
-            "verified": true,
-            "allow_deposit": true,
-            "allow_withdrawal": true,
-            "withdrawal_fee": 20,
-            "min": 1,
-            "max": 1000000,
-            "increment_unit": 1,
-            "created_at": "2019-08-09T10:45:43.367Z",
-            "updated_at": "2019-10-31T05:08:18.907Z",
-            "logo": "https://bitholla.s3.ap-northeast-2.amazonaws.com/icon/XHT-hollaex-asset-01.svg",
-            "code": "xht",
-            "is_public": true,
-            "meta": {},
-            "estimated_price": null,
-            "description": null,
-            "type": "blockchain",
-            "network": "eth",
-            "standard": "erc-20",
-            "issuer": "HollaEx",
-            "withdrawal_fees": {
-                "eth": 20,
-                "trx": 1
-            },
-            "created_by": 1
-        },
-        "usdt": {
-            "id": 6,
-            "fullname": "USD Tether",
-            "symbol": "usdt",
-            "active": true,
-            "verified": true,
-            "allow_deposit": true,
-            "allow_withdrawal": true,
-            "withdrawal_fee": 20,
-            "min": 0.1,
-            "max": 10000000,
-            "increment_unit": 0.1,
-            "created_at": "2019-08-09T10:45:43.367Z",
-            "updated_at": "2021-04-20T03:02:48.635Z",
-            "logo": "https://bitholla.s3.ap-northeast-2.amazonaws.com/exchange/icons/usdt.",
-            "code": "usdt",
-            "is_public": true,
-            "meta": {},
-            "estimated_price": 1,
-            "description": null,
-            "type": "blockchain",
-            "network": "eth,trx",
-            "standard": "erc-20",
-            "issuer": "HollaEx",
-            "withdrawal_fees": null,
-            "created_by": 1
-        },
-        ...
-    },
-    "pairs": {
-        "xht-usdt": {
-            "id": 1,
-            "name": "xht-usdt",
-            "pair_base": "xht",
-            "pair_2": "usdt",
-            "min_size": 0.1,
-            "max_size": 10000000,
-            "min_price": 0.01,
-            "max_price": 10000,
-            "increment_size": 0.1,
-            "increment_price": 0.0001,
-            "active": true,
-            "verified": true,
-            "code": "xht-usdt",
-            "is_public": true,
-            "estimated_price": 0.1,
-            "created_at": "2019-08-09T10:45:43.353Z",
-            "updated_at": "2019-08-09T10:45:43.353Z",
-            "created_by": 1
-        },
-        ...
-    }
-}
-This endpoint retrieves system information for coins and pairs.
-
-HTTP Request
-GET https://api.hollaex.com/v2/constants
-
-Kit
-Request
-
-curl -X GET "https://api.hollaex.com/v2/kit"
-Response
-
-{
-    "meta": {...},
-    "color": {...},
-    "icons": {...},
-    "links": {...},
-    "title": "HollaEx",
-    "captcha": {
-        "site_key": ""
-    },
-    "strings": {...},
-    "api_name": "HollaEx",
-    "defaults": {
-        "theme": "dark",
-        "language": "en"
-    },
-    "features": {...},
-    "interface": {
-        "type": "full"
-    },
-    "user_meta": {...},
-    "logo_image": "https://bitholla-sandbox.s3.ap-northeast-2.amazonaws.com/exchange/Sandbox_HollaEx/EXCHANGE_LOGO__dark.png",
-    "description": "HollaEx is a global cryptocurrency exchange for professional trading built based on HollaEx Kit technology developed and managed by bitHolla. Not only it is open for trading but it also allows businesses and individuals to branch out and create their own exchange based on it in the HollaEx Network. HollaEx Token (XHT) is the native token of HollaEx Network used as a collateral among exchanges.",
-    "injected_html": {...},
-    "injected_values": [...],
-    "native_currency": "usdt",
-    "setup_completed": true,
-    "valid_languages": "en,fa,ko,ar,pt,ja,ru",
-    "new_user_is_activated": true,
-    "email_verification_required": true,
-    "info": {
-        "name": "HollaEx",
-        "active": true,
-        "url": "https://api.hollaex.com",
-        "is_trial": false,
-        "created_at": "2020-10-05T06:46:27.272Z",
-        "expiry": "2021-02-04T06:46:27.000Z",
-        "collateral_level": "member",
-        "type": "Cloud",
-        "plan": "crypto",
-        "period": "year",
-        "status": true,
-        "initialized": true
-    }
-}
-This endpoint retrieves system kit configurations for the client.
-
-HTTP Request
-GET https://api.hollaex.com/v2/kit
-
-Tiers
-Request
-
-curl -X GET "https://api.hollaex.com/v2/tiers"
-Response
-
-{
-    "1": {
-        "id": 1,
-        "name": "Base Trader",
-        "icon": "",
-        "description": "basic tier",
-        "deposit_limit": 0,
-        "withdrawal_limit": 0,
-        "fees": {
-            "maker": {
-                "xht-usdt": 0.2,
-                "xmr-usdt": 0.2,
-                "eth-usdt": 0.2,
-                "btc-usdt": 0.2,
-                "eth-btc": 0.2
-            },
-            "taker": {
-                "xht-usdt": 0.2,
-                "xmr-usdt": 0.2,
-                "eth-usdt": 0.2,
-                "btc-usdt": 0.2,
-                "eth-btc": 0.2
-            }
-        },
-        "note": "",
-        "created_at": "2020-10-28T02:00:57.128Z",
-        "updated_at": "2021-01-13T15:42:30.615Z"
-    },
-    "2": {
-        "id": 2,
-        "name": "VIP Trader",
-        "icon": "",
-        "description": "vip tier",
-        "deposit_limit": 0,
-        "withdrawal_limit": 0,
-        "fees": {
-            "maker": {
-                "xht-usdt": 0,
-                "xmr-usdt": 0,
-                "eth-usdt": 0,
-                "btc-usdt": 0,
-                "eth-btc": 0
-            },
-            "taker": {
-                "xht-usdt": 0,
-                "xmr-usdt": 0,
-                "eth-usdt": 0,
-                "btc-usdt": 0,
-                "eth-btc": 0
-            }
-        },
-        "note": "",
-        "created_at": "2020-10-28T02:01:12.299Z",
-        "updated_at": "2021-01-07T08:21:15.300Z"
-    },
-    ...
-}
-This endpoint retrieves system tier levels for users.
-
-HTTP Request
-GET https://api.hollaex.com/v2/tiers
-
-Ticker
-Request
-
-curl -X GET "https://api.hollaex.com/v2/ticker?symbol=xht-usdt"
-Response
-
-{
-    "open": 0.54,
-    "close": 0.54,
-    "high": 0.54,
-    "low": 0.54,
-    "last": 0.54,
-    "volume": 18653.3,
-    "timestamp": "2021-04-28T03:05:24.996Z"
-}
-This endpoint retrieves ticker information for a pair.
-
-HTTP Request
-GET https://api.hollaex.com/v2/ticker?symbol=${symbol}
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-symbol	string	Required	The currency pair symbol (xht-usdt)
-Tickers
-Request
-
-curl -X GET "https://api.hollaex.com/v2/tickers"
-Response
-
-{
-    "xht-usdt": {
-        "time": "2021-04-27T03:05:41.012Z",
-        "open": 0.54,
-        "close": 0.54,
-        "high": 0.54,
-        "low": 0.54,
-        "last": 0.54,
-        "volume": 18653.3,
-        "symbol": "xht-usdt"
-    },
-    ...
-}
-This endpoint retrieves ticker information for all pairs.
-
-HTTP Request
-GET https://api.hollaex.com/v2/tickers
-
-Orderbook
-Request
-
-curl -X GET "https://api.hollaex.com/v2/orderbook?symbol=xht-usdt"
-Response
-
-{
-    "xht-usdt": {
-        "bids": [
-            [0.212,8],
-            [0.21,5],
-            [0.208,15],
-            [0.206,583],
-            [0.205,1000],
-            [0.204,1000],
-            [0.203,1000],
-            [0.202,1000],
-            [0.201,1000],
-            [0.2,1000]
-        ],
-        "asks": [
-            [0.23,45],
-            [0.24,824],
-            [0.248,10]
-        ],
-        "timestamp": "2018-03-02T21:36:29.395Z"
-    }
-}
-This endpoint retrieves 10 level bids and 10 level asks of the orderbook for a symbol.
-
-HTTP Request
-GET https://api.hollaex.com/v2/orderbook?symbol=${symbol}
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-symbol	string	Required	The currency pair symbol (xht-usdt, etc.)
-Orderbooks
-Request
-
-curl -X GET "https://api.hollaex.com/v2/orderbooks"
-Response
-
-{
-    "xht-usdt": {
-        "bids": [...],
-        "asks": [...],
-        "timestamp": "2018-03-02T21:36:29.395Z"
-    },
-    "btc-usdt": {
-        "bids": [...],
-        "asks": [...],
-        "timestamp": "2018-03-02T21:36:29.395Z"
-    },
-    ...
-}
-This endpoint retrieves 10 level bids and 10 level asks of the orderbook for all symbols.
-
-HTTP Request
-GET https://api.hollaex.com/v2/orderbooks
-
-Trades
-Request
-
-curl -X GET "https://api.hollaex.com/v2/trades?symbol=xht-usdt"
-Response
-
-{
-    "xht-usdt": [
-        {
-            "size": 10,
-            "price": 0.2,
-            "side": "buy",
-            "timestamp": "2018-03-23T04:00:20.744Z"
-        },
-        {
-            "size": 5,
-            "price": 0.21,
-            "side": "buy",
-            "timestamp": "2018-03-23T03:32:38.927Z"
-        },
-        {
-            "size": 5,
-            "price": 0.23,
-            "side": "sell",
-            "timestamp": "2018-03-23T03:13:42.361Z"
-        }
-    ],
-    ...
-}
-This endpoint retrieves the last 30 trades.
-
-HTTP Request
-GET https://api.hollaex.com/v2/trades
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-symbol	string	Optional	The currency pair symbol (xht-usdt, etc.)
-Chart
-Request
-
-curl -X GET "https://api.hollaex.com/v2/chart?symbol=xht-usdt&resolution=1D&from=1616987453&to=1619579513"
-Response
-
-[
-    {
-        "time": "2021-04-14T00:00:00.000Z",
-        "close": 0.25,
-        "high": 0.21,
-        "low": 0.25,
-        "open": 0.21,
-        "symbol": "xht-usdt",
-        "volume": 204.2
-    },
-    {
-        "time": "2021-04-19T00:00:00.000Z",
-        "close": 0.25,
-        "high": 0.25,
-        "low": 0.25,
-        "open": 0.25,
-        "symbol": "xht-usdt",
-        "volume": 437.8
-    },
-    ...
-]
-This endpoint retrieves a trading pair's trade history HOLCV.
-
-HTTP Request
-GET https://api.hollaex.com/v2/chart?symbol=${symbol}&resolution=${resolution}&from=${from}&to=${to}
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-symbol	string	Required	Symbol to get
-resolution	string	Required	Time interval resolution (15, 60, 240, 1D, 1W)
-from	string	Required	Beginning UNIX timestamp
-to	string	Required	Ending UNIX timestamp
-Charts
-Request
-
-curl -X GET "https://api.hollaex.com/v2/charts?resolution=1D&from=1551663947&to=1582768007"
-Response
-
-{
-    "xht-usdt": [
-        {
-            "time": "2020-01-01T00:00:00.000Z",
-            "close": 0.2,
-            "high": 0.23,
-            "low": 0.2,
-            "open": 0.23,
-            "symbol": "xht-usdt",
-            "volume": 13538
-        },
-        {
-            "time": "2020-01-02T00:00:00.000Z",
-            "close": 0.2,
-            "high": 0.2,
-            "low": 0.2,
-            "open": 0.2,
-            "symbol": "xht-usdt",
-            "volume": 54
-        },
-        {
-            "time": "2020-01-03T00:00:00.000Z",
-            "close": 0.2,
-            "high": 0.201,
-            "low": 0.2,
-            "open": 0.2,
-            "symbol": "xht-usdt",
-            "volume": 25982
-        },
-        ...
-    ],
-    "btc-usdt": [...],
-    ...
-}
-This endpoint retrieves trade history HOLCV for all pairs.
-
-HTTP Request
-GET https://api.hollaex.com/v2/charts?resolution=${resolution}&from=${from}&to=${to}
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-resolution	string	Required	Time interval resolution (15, 60, 240, 1D, 1W)
-from	string	Required	Beginning UNIX timestamp
-to	string	Required	Ending UNIX timestamp
-Private
- You must replace API_KEY, API_SIGNATURE, and API_EXPIRES with your own values in the header of all private http requests. Refer to the authentication section above to learn more.
-Get User
-Request
-
-curl -X GET
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "https://api.hollaex.com/v2/user"
-Response
-
-{
-    "id": 1,
-    "email": "fight@club.com",
-    "full_name": "Tyler Durden",
-    "gender": true,
-    "nationality": "USA",
-    "dob": "2017-07-21T17:32:28.000Z",
-    "phone_number": "",
-    "address": {
-        "city": "Bradford",
-        "address": "537 Paper Street",
-        "country": "USA",
-        "postal_code": "19808"
-    },
-    "id_data": {
-        "type": "passport",
-        "number": "999",
-        "issued_date": "2017-07-21T17:32:28.000Z",
-        "expiration_date": "2017-07-21T17:32:28.000Z"
-    },
-    "bank_account": [...],
-    "crypto_wallet": {},
-    "verification_level": 2,
-    "email_verified": true,
-    "otp_enabled": false,
-    "activated": true,
-    "username": "narrator",
-    "affiliation_code": "STRING",
-    "settings": {
-        "chat": {
-            "set_username": true
-        },
-        "risk": {
-            "popup_warning": true,
-            "order_portfolio_percentage": 90
-        },
-        "audio": {
-            "all": true,
-            "order_placed": true,
-            "public_trade": true,
-            "click_amounts": true,
-            "order_canceled": true,
-            "order_completed": true,
-            "quick_trade_success": true,
-            "quick_trade_timeout": true,
-            "get_quote_quick_trade": true,
-            "order_partially_completed": true
-        },
-        "language": "en",
-        "interface": {
-            "theme": "dark",
-            "order_book_levels": 20
-        },
-        "notification": {
-            "popup_order_completed": false,
-            "popup_order_confirmation": false,
-            "popup_order_partially_filled": false
-        }
-    },
-    "affiliation_rate": 0,
-    "network_id": 90,
-    "created_at": "2020-10-06T11:01:46.715Z",
-    "updated_at": "2021-02-16T07:48:03.108Z",
-    "balance": {
-        "usdt_balance": 0,
-        "usdt_available": 0,
-        "xht_balance": 0,
-        "xht_available": 0,
-        ...,
-        "updated_at": "2021-02-16T05:48:28.014Z"
-    },
-    "wallet": [
-        {
-            "currency": "xht",
-            "address": "0xb9b424250b1d5025f69d5c099b7a90f0a0a9c275",
-            "network": "eth",
-            "standard": null,
-            "is_valid": true,
-            "created_at": "2021-04-07T07:23:33.212Z"
-        },
-        {
-            "currency": "usdt",
-            "address": "0xb9b424250b1d5025f69d5c099b7a90f0a0a9c275",
-            "network": "eth",
-            "standard": null,
-            "is_valid": true,
-            "created_at": "2021-04-22T13:46:54.014Z"
-        },
-        ...
-    ]
-}
-This endpoint gets user's information, wallet address as well as his balance.
-
-HTTP Request
-GET https://api.hollaex.com/v2/user
-
-Get Balance
-Request
-
-curl -X GET
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "https://api.hollaex.com/v2/user/balance"
-Response
-
-{
-    "xht_balance": 0,
-    "xht_available": 0,
-    "usdt_balance": 0,
-    "usdt_available": 0,
-    ...
-    "updated_at": "2018-03-23T04:14:08.705Z"
-}
-This endpoint gets a user's balance.
-
-HTTP Request
-GET https://api.hollaex.com/v2/user/balance
-
-Get Deposits
-Request
-
-curl -X GET
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "https://api.hollaex.com/v2/user/deposits"
-Response
-
-{
-    "count": 1,
-    "data": [
-        {
-            "id": 229,
-            "amount": 1,
-            "fee": 0,
-            "address": "string",
-            "transaction_id": "string",
-            "status": true,
-            "dismissed": false,
-            "rejected": false,
-            "processing": false,
-            "waiting": false,
-            "description": "",
-            "type": "deposit",
-            "currency": "usdt",
-            "network": "eth",
-            "created_at": "2021-02-16T05:48:28.011Z",
-            "updated_at": "2021-02-16T05:48:28.011Z",
-            "user_id": 90
-        }
-    ]
-}
-This endpoint displays user's deposits
-
-HTTP Request
-GET https://api.hollaex.com/v2/user/deposits
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-currency	string	Optional	The currency pair symbol
-limit	number	Optional	Number of elements to return. Default: 50. Maximun: 100
-page	number	Optional	Page of data to retrieve
-order_by	string	Optional	Field to order data
-order	string	Optional	asc or desc
-transaction_id	string	Optional	Get deposits with this transaction ID
-address	string	Optional	Get deposits made to this address
-status	boolean	Optional	Completed status of deposits to get
-dismissed	boolean	Optional	Dismissed status of deposits to get
-rejected	boolean	Optional	Rejected status of deposits to get
-processing	boolean	Optional	Processing status of deposits to get
-waiting	boolean	Optional	Waiting status of deposits to get
-start_date	date-time	Optional	Starting date of queried data in ISO 8601 format
-end_date	date-time	Optional	Ending date of queried data in ISO 8601 format
-format	string	Optional	Pass value csv to download csv file
-Get Withdrawals
-Request
-
-curl -X GET
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "https://api.hollaex.com/v2/user/withdrawals"
-Response
-
-{
-    "count": 1,
-    "data": [
-        {
-            "id": 224,
-            "amount": 1,
-            "fee": 0,
-            "address": "string",
-            "transaction_id": "string",
-            "status": true,
-            "dismissed": false,
-            "rejected": false,
-            "processing": false,
-            "waiting": false,
-            "description": "",
-            "type": "withdrawal",
-            "currency": "usdt",
-            "network": "eth",
-            "created_at": "2021-02-15T02:36:47.167Z",
-            "updated_at": "2021-02-15T02:36:47.167Z",
-            "user_id": 90
-        }
-    ]
-}
-This endpoint displays user's withdrawals
-
-HTTP Request
-GET https://api.hollaex.com/v2/user/withdrawals
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-currency	string	Optional	The currency pair symbol (xht-usdt)
-limit	number	Optional	Number of elements to return. Default: 50. Maximun: 100
-page	number	Optional	Page of data to retrieve
-order_by	string	Optional	Field to order data
-order	string	Optional	asc or desc
-transaction_id	string	Optional	Get withdrawals with this transaction ID
-address	string	Optional	Get withdrawals made to this address
-status	boolean	Optional	Completed status of withdrawals to get
-dismissed	boolean	Optional	Dismissed status of withdrawals to get
-rejected	boolean	Optional	Rejected status of withdrawals to get
-processing	boolean	Optional	Processing status of withdrawals to get
-waiting	boolean	Optional	Waiting status of withdrawals to get
-start_date	date-time	Optional	Starting date of queried data in ISO 8601 format
-end_date	date-time	Optional	Ending date of queried data i ISO 8601 format
-format	string	Optional	Pass value csv to download csv file
-Get Withdrawal Fee
-Request
-
-curl -X GET
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "https://api.hollaex.com/v2/user/withdrawal/fee?symbol=$symbol"
-Response
-
-{
-    "fee": 0.001
-}
-This endpoint gets the withdrawal fee for a certain currency
-
-HTTP Request
-GET https://api.hollaex.com/v2/user/withdrawal/fee?currency=${currency}
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-currency	string	Required	The desired currency e.g. xht
-Withdrawal
-Request
-
-curl -X POST
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  -H "Content-Type: application/json"
-  -d '{"currency":$currency,"amount":$amount,"address":$address}'
-  "https://api.hollaex.com/v2/user/withdrawal"
-Response
-
-{
-    "message": "Withdrawal request is in the queue and will be processed.",
-    "id": 1000,
-    "transaction_id": "d696dd5d-3226-4662-8d86-3da3d8eb68ff",
-    "amount": 1,
-    "currency": "xht",
-    "fee": 20,
-    "fee_coin": "xht"
-}
-This endpoint directly creates a withdrawal for the user, only available via HMAC tokens with the withdrawal permission.
-
-HTTP Request
-POST https://api.hollaex.com/v2/user/withdrawal
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-currency	string	Required	The desired currency e.g. xht
-amount	number	Required	The amount to withdrawal e.g. 5
-address	string	Required	The recipient wallet's address
-network	string	Optional	Network of currency being withdrawn if there are multiple networks for currency
-Get Trades
-Request
-
-curl -X GET
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "https://api.hollaex.com/v2/user/trades"
-Response
-
-{
-    "count": 1,
-    "data": [
-        {
-            "side": "sell",
-            "symbol": "xht-usdt",
-            "size": 0.1,
-            "price": 0.15,
-            "timestamp": "2021-02-15T07:34:34.203Z",
-            "order_id": "string",
-            "fee": 0.2,
-            "fee_coin": "usdt"
-        }
-    ]
-}
-This endpoint displays user's trades
-
-HTTP Request
-GET https://api.hollaex.com/v2/user/trades
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-symbol	string	Optional	The currency pair symbol
-limit	number	Optional	Number of elements to return. Default: 50. Maximun: 100
-page	number	Optional	Page of data to retrieve
-order_by	string	Optional	Field to order data
-order	string	Optional	asc or desc
-start_date	date-time	Optional	Starting date of queried data in ISO 8601 format
-end_date	date-time	Optional	Ending date of queried data in ISO 8601 format
-format	string	Optional	Pass value csv to download csv file
-Get All Orders
-Request
-
-curl -X GET
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "https://api.hollaex.com/v2/orders"
-Response
-
-{
-    "count": 1,
-    "data": [
-        {
-            "id": "string",
-            "side": "sell",
-            "symbol": "xht-usdt",
-            "size": 0.1,
-            "filled": 0,
-            "stop": null,
-            "fee": 0,
-            "fee_coin": "usdt",
-            "type": "limit",
-            "price": 1.09,
-            "status": "new",
-            "created_by": 116,
-            "created_at": "2021-02-17T02:32:38.910Z",
-            "updated_at": "2021-02-17T02:32:38.910Z",
-            "User": {
-                "id": 116,
-                "email": "fight@club.com",
-                "username": "narrator",
-                "exchange_id": 176
-            }
-        }
-    ]
-}
-This endpoint gets all active orders placed by the user
-
-HTTP Request
-GET https://api.hollaex.com/v2/orders
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-symbol	string	Optional	The currency pair symbol
-side	string	Optional	Side of orders to query (buy, sell)
-open	boolean	Optional	Open status of order
-limit	number	Optional	Number of elements to return. Default: 50. Maximun: 100
-page	number	Optional	Page of data to retrieve
-order_by	string	Optional	Field to order data
-order	string	Optional	asc or desc
-start_date	date-time	Optional	Starting date of queried data in ISO 8601 format
-end_date	date-time	Optional	Ending date of queried data in ISO 8601 format
-Get Order
-Request
-
-curl -X GET
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "https://api.hollaex.com/v2/order?$order_id"
-Response
-
-{
-    "id": "string",
-    "side": "sell",
-    "symbol": "xht-usdt",
-    "size": 0.1,
-    "filled": 0,
-    "stop": null,
-    "fee": 0,
-    "fee_coin": "usdt",
-    "type": "limit",
-    "price": 1.09,
-    "status": "new",
-    "created_by": 116,
-    "created_at": "2021-02-17T02:32:38.910Z",
-    "updated_at": "2021-02-17T02:32:38.910Z"
-}
-This endpoint gets an order by its id.
-
-HTTP Request
-GET https://api.hollaex.com/v2/order?order_id=${order_id}
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-order_id	string	Required	Order unique Id
-Create Order
-Request
-
-curl -X POST
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  -H "Content-Type: application/json"
-  -d '{"symbol":$symbol,"side":$side,"size":$size,"type":$type,"price":$price}'
-  "https://api.hollaex.com/v2/order"
-Response
-
-{
-    "fee": 0,
-    "meta": {},
-    "symbol": "xht-usdt",
-    "side": "sell",
-    "size": 0.1,
-    "type": "limit",
-    "price": 1,
-    "fee_structure": {
-        "maker": 0.2,
-        "taker": 0.2
-    },
-    "fee_coin": "usdt",
-    "id": "string",
-    "created_by": 116,
-    "filled": 0,
-    "status": "new",
-    "updated_at": "2021-02-17T03:03:19.231Z",
-    "created_at": "2021-02-17T03:03:19.231Z",
-    "stop": null
-}
-This endpoint places an order for the user
-
-HTTP Request
-POST https://api.hollaex.com/v2/order
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-symbol	string	Required	The currency pair symbol (xht-usdt)
-side	string	Required	buy or sell order
-size	number	Required	The amount of the order
-type	string	Required	limit or market order type
-price	number	Required if limit order	Only should be used when type is limit
-stop	number	Optional	Stop price of order
-meta	object	Optional	Object with other options
-meta.post_only	boolean	Optional	Set to true if order should only be made if market maker
-meta.note	string	Optional	Additional note to add to order data
-Cancel All Orders
-Request
-
-curl -X DELETE
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "https://api.hollaex.com/v2/order/all?symbol=xht-usdt"
-Response
-
-[
-    {
-        "created_by": 116,
-        "side": "sell",
-        "type": "limit",
-        "size": 0.1,
-        "price": 1,
-        "created_at": "2021-02-17T03:04:59.607Z",
-        "updated_at": "2021-02-17T03:05:02.945Z",
-        "symbol": "xht-usdt",
-        "filled": 0,
-        "stop": null,
-        "status": "canceled",
-        "fee": 0,
-        "fee_coin": "usdt",
-        "meta": {},
-        "id": "string",
-        "fee_structure": {
-            "maker": 0.2,
-            "taker": 0.2
-        }
-    },
-    ...
-]
-This endpoint cancels all orders of the same currency pair symbol, placed by the user.
-
-HTTP Request
-DELETE https://api.hollaex.com/v2/order/all
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-symbol	string	Required	The currency pair symbol
-Cancel Order
-Request
-
-curl -X GET
-  -H "api-key: $API_KEY"
-  -H "api-signature: $API_SIGNATURE"
-  -H "api-expires: $API_EXPIRES"
-  "https://api.hollaex.com/v2/order?order_id=$order_id"
-Response
-
-{
-    "created_by": 116,
-    "side": "buy",
-    "type": "limit",
-    "size": 2,
-    "price": 1,
-    "created_at": "2021-02-17T03:07:36.244Z",
-    "updated_at": "2021-02-17T03:07:52.683Z",
-    "symbol": "xht-usdt",
-    "filled": 0,
-    "stop": null,
-    "status": "canceled",
-    "fee": 0,
-    "fee_coin": "xht",
-    "meta": {},
-    "id": "string",
-    "fee_structure": {
-        "maker": 0.2,
-        "taker": 0.2
-    }
-}
-This endpoint cancels an order by getting its id
-
-HTTP Request
-DELETE https://api.hollaex.com/v2/order?order_id=${order_id}
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-order_id	string	Required	Specific order unique Id
-TradingView
-HollaEx fully supports the TradingView UDF API.
-
-Config
-Request
-
-curl -X GET "https://api.hollaex.com/v2/udf/config"
-Response
-
-{
-    "supported_resolutions": [
-        "60",
-        "1D"
-    ],
-    "supports_group_request": false,
-    "supports_marks": false,
-    "supports_search": true,
-    "supports_timescale_marks": false
-}
-This endpoint retrieves the TradingView UDF config.
-
-HTTP Request
-GET https://api.hollaex.com/v2/udf/config
-
-History
-Request
-
-curl -X GET "https://api.hollaex.com/v2/udf/history?symbol=xht-usdt&resolution=1D&from=1551663947&to=1582768007"
-Response
-
-{
-    "c": [...],
-    "h": [...],
-    "l": [...],
-    "o": [...],
-    "v": [...],
-    "s": "ok"
-}
-This endpoint retrieves the TradigView UDF history HOLCV.
-
-HTTP Request
-GET https://api.hollaex.com/v2/udf/history?symbol=${symbol}&resolution=${resolution}&from=${from}&to=${to}
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-symbol	string	Required	The currency pair symbol (xht-usdt, etc.)
-resolution	string	Required	Time interval resolution (1D, 60, etc.)
-from	string	Required	Beginning UNIX timestamp
-to	string	Required	Ending UNIX timestamp
-Symbols
-Request
-
-curl -X GET "https://api.hollaex.com/v2/udf/symbols?symbol=xht-usdt"
-Response
-
-{
-    "name": "bitHolla",
-    "ticker": "xht-usdt",
-    "exchange": "HollaEx",
-    "has_intraday": true,
-    "has_daily": true,
-    "has_weekly_and_monthly": true,
-    "session": "24x7",
-    "regular_session": "24x7",
-    "pricescale": 1,
-    "volume_precision": 2,
-    "has_empty_bars": true
-}
-This endpoint retrieves system a TradingView UDF symbol.
-
-HTTP Request
-GET https://api.hollaex.com/v2/udf/symbols?symbol=${symbol}
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-symbol	string	Required	The currency pair symbol (xht-usdt, etc.)
-Websocket
-Connection to public and private channels are available through the path https://api.hollaex.com/stream. HollaEx Exchanges can be connected to using any websocket libraries. For this documentation, we will use the library ws.
-
-Connecting
-Connection
-
-
-    const WebSocket = require('ws');
-
-    // Public
-    const client = new WebSocket('https://api.hollaex.com/stream');
-
-    // Private Bearer
-    const client = new WebSocket(`https://api.hollaex.com/stream?authorization=Bearer%20${TOKEN}`);
-
-    // Private HMAC
-    const client = new WebSocket(`https://api.hollaex.com/stream?api-key=${API-KEY}&api-signature=${API-SIGNATURE}&api-expires=${API-EXPIRES}`);
-
-    client.on('open', () => {
-        // Ping message to keep connection alive
-        setInterval(() => {
-            client.send(
-                JSON.stringify({
-                    op: 'ping'
-                })
-            )
-        })
-    }, 30000);
-
-Connection for public events does not require authentication while private events do. Users can use Bearer or HMAC authentication. For HMAC, the method is CONNECT and the path is /stream. Refer to the Authentication section for more information on HMAC-SHA256.
-
-Websocket connections will disconnect if a message is not sent within one minute. To keep a connection alive, you can sent a ping message every ~30 seconds.
-
-PATH
-https://api.hollaex.com/stream
-
-PARAMETERS
-Parameter	Type	Required/Optional	Description
-authorization (Bearer)	string	Optional	A bearer token required to subscribe to private events.
-api-key (HMAC)	string	Optional	Your exchange api-key
-api-signature (HMAC)	string	Optional	An api-signature created using HMAC SHA256
-api-expires (HMAC)	string	Optional	Expiry time of request
-Sending/Receiving Messages
-Connection
-
-
-    client.send(
-        JSON.stringify({
-            op: OPERATION,
-            args: [EVENTS]
-        })
-    );
-
-    client.on('message', (data) => {
-        data = JSON.parse(data);
-        console.log(data);
-    })
-
-Operations
-Operation	Description
-subscribe	Subscribe to events.
-unsubscribe	Unsubscribe to events.
-ping	Ping-pong message for keeping connections alive.
-Events
-Events	Description
-orderbook	Public event for orderbook updates.
-trades	Public event for trade updates.
-order	Private event for user order updates.
-wallet	Private even for wallet balance updates.
-Public Events
-Connection
-
-
-    client.on('open', () => {
-
-        // Subscribe
-        client.send(
-            JSON.stringify({
-                op: 'subscribe',
-                args: ['orderbook', 'trades']
-            })
-        );
-
-        // On message
-        client.on('message', (data) => {
-            console.log(JSON.parse(data));
-        });
-
-        // Unsubscribe
-        client.send(
-            JSON.stringify({
-                op: 'unsubscribe',
-                args: ['orderbook', 'trades']
-            })
-        );
-    })
-
-EVENTS
-The public events you can subscribe to are:
-
-Event	Description
-orderbook	Notification with orderbook symbol and data update. To subscribe to a specific pair, you can pass the pair after a colon. Ex: orderbook:xht-usdt.
-trades	Notification with trade data. To subscribe to a specific pair, you can pass the pair after a colon. Ex: trades:xht-usdt.
-Public Updates
-orderbook
-
-
-{
-    "topic": "orderbook",
-    "action": "partial",
-    "symbol": "xht-usdt",
-    "data": {
-        "bids": [
-            [0.1, 0.1],
-            ...
-        ],
-        "asks": [
-            [1, 1],
-            ...
-        ],
-        "timestamp": "2020-12-15T06:45:27.766Z"
-    },
-    "time": 1608015328
-}
-
-trades
-
-
-{
-    "topic": "trade",
-    "action": "partial",
-    "symbol": "xht-usdt",
-    "data": [
-        {
-            "size": 0.012,
-            "price": 300,
-            "side": "buy",
-            "timestamp": "2020-12-15T07:25:28.887Z"
-        },
-        ...
-    ],
-    "time": 1608015328
-}
-
-Private Events
-Connection
-
-
-    client.on('open', () => {
-
-        // Subscribe
-        client.send(
-            JSON.stringify({
-                op: 'subscribe',
-                args: ['order', 'wallet']
-            })
-        );
-
-        // On message
-        client.on('message', (data) => {
-            console.log(JSON.parse(data));
-        });
-
-        // Unsubscribe
-        client.send(
-            JSON.stringify({
-                op: 'unsubscribe',
-                args: ['order', 'wallet']
-            })
-        );
-    })
-
-EVENTS
-The private events you can subscribe to are:
-
-Event	Description
-order	Notifications for newly created orders and order updates.
-wallet	Notifications for balance updates.
-Private Updates
-order
-
-
-{
-    "topic": "order",
-    "action": "partial",
-    "user_id": 1,
-    "data": [
-        {
-            "id": "7d3d9545-b7e6-4e7f-84a0-a39efa4cb173",
-            "side": "buy",
-            "symbol": "xht-usdt",
-            "type": "limit",
-            "size": 0.1,
-            "filled": 0,
-            "price": 1,
-            "stop": null,
-            "status": "new",
-            "fee": 0,
-            "fee_coin": "xht",
-            "meta": {},
-            "fee_structure": {
-                "maker": 0.1,
-                "taker": 0.1
-            },
-            "created_at": "2020-11-30T07:45:43.819Z",
-            "created_by": 1
-        },
-        ...
-    ],
-    "time": 1608022610
-}
-
-{
-    "topic": "order",
-    "action": "insert",
-    "user_id": 1,
-    "symbol": "xht-usdt",
-    "data": [
-        {
-            "id": "7d3d9545-b7e6-4e7f-84a0-a39efa4cb173",
-            "side": "buy",
-            "symbol": "xht-usdt",
-            "type": "limit",
-            "size": 0.1,
-            "filled": 0,
-            "price": 1,
-            "stop": null,
-            "status": "new",
-            "fee": 0,
-            "fee_coin": "xht",
-            "meta": {},
-            "fee_structure": {
-                "maker": 0.1,
-                "taker": 0.1
-            },
-            "created_at": "2020-11-30T07:45:43.819Z",
-            "updated_at": "2020-12-15T08:56:45.066Z",
-            "created_by": 1
-        },
-        ...
-    ],
-    "time": 1608022610
-}
-
-{
-    "topic": "order",
-    "action": "insert",
-    "user_id": 1,
-    "symbol": "xht-usdt",
-    "data": [
-        {
-            "id": "7d3d9545-b7e6-4e7f-84a0-a39efa4cb173",
-            "side": "buy",
-            "symbol": "xht-usdt",
-            "type": "limit",
-            "size": 0.1,
-            "filled": 0,
-            "price": 1,
-            "stop": null,
-            "status": "new",
-            "fee": 0,
-            "fee_coin": "xht",
-            "meta": {},
-            "fee_structure": {
-                "maker": 0.1,
-                "taker": 0.1
-            },
-            "created_at": "2020-11-30T07:45:43.819Z",
-            "updated_at": "2020-12-15T08:56:45.066Z",
-            "created_by": 1
-        },
-        ...
-    ],
-    "time": 1608022610
-}
-
-Order status and action
-The status of the order can be new, pfilled, filled, and canceled.
-
-The action of the data determines what caused it to happen. All three are explained below:
-
-Action	Description
-partial	All previous and current orders. Is the first order data received when connecting. Max: 50. Descending order.
-insert	When user's order is added. The status of the order can be either new, pfilled, or filled.
-update	When user's order status is updated. Status can be pfilled, filled, and canceled.
-wallet
-
-
-{
-    "topic": "wallet",
-    "action": "partial",
-    "user_id": 1,
-    "data": {
-        "usdt_balance": 1,
-        "usdt_available": 1,
-        "xht_balance": 1,
-        "xht_available": 1,
-        "xmr_balance": 1,
-        "xmr_available": 1,
-        "btc_balance": 1,
-        "btc_available": 1,
-        "eth_balance": 1,
-        "eth_available": 1,
-        ...,
-        "updated_at": "2020-12-15T08:41:24.048Z"
-    },
-    "time": 1608021684
-}
-
-Errors
+<h1 id="introduction">Introduction</h1>
+<blockquote>
+<p>All shell commands are CURL. You can read more about CURL <a href="https://curl.haxx.se/">here</a>.</p>
+</blockquote>
+
+<p>HollaEx provides a complete RESTful API for developers which allows full access to all the functionalities on the exchange. HollaEx also support websocket for real-time updates.</p>
+
+<p>These endpoints are categorized into public and private. Public endpoints allow you to access public information such as price ticker, orderbook etc while private endpoints require authentication and allow you to get your balance, active orders as well as placing orders.</p>
+
+<p>We have language bindings in Shell with CURL and you can view code examples in the dark area on the right.</p>
+<h1 id="authentication">Authentication</h1>
+<blockquote>
+<p>To authorize, use this code:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code><span class="c"># With shell, you can just pass the correct header with each request</span>
+curl <span class="nt">-X</span> POST
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"api_endpoint_here"</span>
+</code></pre></div>
+<blockquote>
+<p>Make sure to replace <code>$API_KEY</code>, <code>$API_SIGNATURE</code>, and <code>$API_EXPIRES</code> with your own key, signature, and expires values.</p>
+</blockquote>
+
+<p>HollaEx uses HMAC-SHA256 authentication for private user access to the API. HMAC-SHA256 takes a string and secret key (your <code>api-secret</code>) and outputs an encoded signature (your <code>api-signature</code>). The string being encoded should follow the format <code>${METHOD}${PATH}${api-expires}</code>, where <code>METHOD</code> is the HTTP method of the request, <code>PATH</code> is the path of the request, and <code>api-expires</code> is a unix timestamp indicating when the request expires. If the request includes a body, the JSON body object should be appended to the string being encoded e.g. <code>${METHOD}${PATH}${api-expires}${JSON_BODY}</code>. You can use an online <a href="https://www.freeformatter.com/hmac-generator.html">HMAC generator</a> to generate the signature.</p>
+
+<p>Examples of strings being encoded:</p>
+
+<ul>
+<li><code>GET</code> request to <code>https://api.hollaex.com/v2/user/balance</code> that expires at <code>1575516146</code>
+
+<ul>
+<li><code>GET/v2/user/balance1575516146</code></li>
+</ul></li>
+<li><code>POST</code> request to <code>https://api.hollaex.com/v2/order</code> that expires at <code>1575516146</code> with body <code>{"symbol":"btc-usdt","side":"buy","size":0.001,"type":"market"}</code>
+
+<ul>
+<li><code>POST/v2/order1583284849{"symbol":"btc-usdt","side":"buy","size":0.001,"type":"market"}</code></li>
+</ul></li>
+</ul>
+
+<p>You can register for a new HollaEx <code>api-key</code> and <code>api-secret</code> in the <a href="https://pro.hollaex.com/security">security section</a> of hollaex.com.</p>
+
+<p>HollaEx expects <code>api-key</code>, <code>api-signature</code>, and <code>api-expires</code> to be included in all Private API requests to the server in the request header with the following format:</p>
+<div class="highlight"><pre class="highlight plaintext"><code>api-key: &lt;API_KEY&gt;
+api-signature: &lt;API_SIGNATURE&gt;
+api-expires: &lt;API_EXPIRES&gt;
+</code></pre></div>
+<aside class="notice">
+You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API_EXPIRES</code> with your own values.
+</aside>
+<h1 id="api-client-libraries">API Client Libraries</h1>
+<p>Client libraries make it simple to utilize our API. Currently, there are two libraries for HollaEx that support three languages:</p>
+
+<ul>
+<li><a href="https://github.com/bitholla/hollaex-node-lib">HollaEx Node Library</a> - Our official library that supports Node.js. Connects to both our API and websocket.</li>
+<li><a href="https://ccxt.trade/">CCXT</a> - An authorized library that supports Node.js, PHP, and Python. Connects to our API.</li>
+</ul>
+<h1 id="public">Public</h1><h2 id="health">Health</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/health"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.1.0"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hollaex.com"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"basePath"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/v2"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves the exchange's basic information and checks its health.</p>
+<h3 id="http-request">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/health</code></p>
+<h2 id="constants">Constants</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/constants"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"coins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"xht"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fullname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx Token"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"allow_deposit"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"allow_withdrawal"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"withdrawal_fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"increment_unit"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-08-09T10:45:43.367Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-10-31T05:08:18.907Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"logo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://bitholla.s3.ap-northeast-2.amazonaws.com/icon/XHT-hollaex-asset-01.svg"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"is_public"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+            </span><span class="nl">"estimated_price"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"blockchain"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eth"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"standard"</span><span class="p">:</span><span class="w"> </span><span class="s2">"erc-20"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"withdrawal_fees"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"eth"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"trx"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fullname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"USD Tether"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"allow_deposit"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"allow_withdrawal"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"withdrawal_fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"min"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"increment_unit"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-08-09T10:45:43.367Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-04-20T03:02:48.635Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"logo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://bitholla.s3.ap-northeast-2.amazonaws.com/exchange/icons/usdt."</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"is_public"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+            </span><span class="nl">"estimated_price"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"blockchain"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eth,trx"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"standard"</span><span class="p">:</span><span class="w"> </span><span class="s2">"erc-20"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"withdrawal_fees"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="err">...</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"pairs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"pair_base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"pair_2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"min_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"max_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"min_price"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"max_price"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"increment_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"increment_price"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0001</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"is_public"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"estimated_price"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-08-09T10:45:43.353Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-08-09T10:45:43.353Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="err">...</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves system information for coins and pairs.</p>
+<h3 id="http-request-2">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/constants</code></p>
+<h2 id="kit">Kit</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/kit"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
+    </span><span class="nl">"color"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
+    </span><span class="nl">"icons"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
+    </span><span class="nl">"links"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
+    </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"captcha"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"site_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"strings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
+    </span><span class="nl">"api_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"defaults"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"theme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dark"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
+    </span><span class="nl">"interface"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"full"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"user_meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
+    </span><span class="nl">"logo_image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://bitholla-sandbox.s3.ap-northeast-2.amazonaws.com/exchange/Sandbox_HollaEx/EXCHANGE_LOGO__dark.png"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx is a global cryptocurrency exchange for professional trading built based on HollaEx Kit technology developed and managed by bitHolla. Not only it is open for trading but it also allows businesses and individuals to branch out and create their own exchange based on it in the HollaEx Network. HollaEx Token (XHT) is the native token of HollaEx Network used as a collateral among exchanges."</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"injected_html"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span><span class="w">
+    </span><span class="nl">"injected_values"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"native_currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"setup_completed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"valid_languages"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en,fa,ko,ar,pt,ja,ru"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"new_user_is_activated"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"email_verification_required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hollaex.com"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"is_trial"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-10-05T06:46:27.272Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"expiry"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-04T06:46:27.000Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"collateral_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"member"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Cloud"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"plan"</span><span class="p">:</span><span class="w"> </span><span class="s2">"crypto"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"year"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"initialized"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves system kit configurations for the client.</p>
+<h3 id="http-request-3">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/kit</code></p>
+<h2 id="tiers">Tiers</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/tiers"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Base Trader"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"basic tier"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"deposit_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"withdrawal_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fees"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"xmr-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"eth-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"btc-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"eth-btc"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"taker"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"xmr-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"eth-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"btc-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"eth-btc"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-10-28T02:00:57.128Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-01-13T15:42:30.615Z"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VIP Trader"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vip tier"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"deposit_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"withdrawal_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fees"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"xmr-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"eth-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"btc-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"eth-btc"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"taker"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"xmr-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"eth-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"btc-usdt"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"eth-btc"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-10-28T02:01:12.299Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-01-07T08:21:15.300Z"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves system tier levels for users.</p>
+<h3 id="http-request-4">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/tiers</code></p>
+<h2 id="ticker">Ticker</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/ticker?symbol=xht-usdt"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"close"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"last"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mf">18653.3</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-04-28T03:05:24.996Z"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves ticker information for a pair.</p>
+<h3 id="http-request-5">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/ticker?symbol=${symbol}</code></p>
+<h3 id="parameters">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>symbol</td>
+<td>string</td>
+<td>Required</td>
+<td>The currency pair symbol (xht-usdt)</td>
+</tr>
+</tbody></table>
+<h2 id="tickers">Tickers</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/tickers"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-04-27T03:05:41.012Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"close"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"last"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.54</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mf">18653.3</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves ticker information for all pairs.</p>
+<h3 id="http-request-6">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/tickers</code></p>
+<h2 id="orderbook">Orderbook</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/orderbook?symbol=xht-usdt"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"bids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.212</span><span class="p">,</span><span class="mi">8</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.21</span><span class="p">,</span><span class="mi">5</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.208</span><span class="p">,</span><span class="mi">15</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.206</span><span class="p">,</span><span class="mi">583</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.205</span><span class="p">,</span><span class="mi">1000</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.204</span><span class="p">,</span><span class="mi">1000</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.203</span><span class="p">,</span><span class="mi">1000</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.202</span><span class="p">,</span><span class="mi">1000</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.201</span><span class="p">,</span><span class="mi">1000</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span><span class="mi">1000</span><span class="p">]</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"asks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.23</span><span class="p">,</span><span class="mi">45</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.24</span><span class="p">,</span><span class="mi">824</span><span class="p">],</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.248</span><span class="p">,</span><span class="mi">10</span><span class="p">]</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-02T21:36:29.395Z"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves 10 level bids and 10 level asks of the orderbook for a symbol.</p>
+<h3 id="http-request-7">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/orderbook?symbol=${symbol}</code></p>
+<h3 id="parameters-2">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>symbol</td>
+<td>string</td>
+<td>Required</td>
+<td>The currency pair symbol (xht-usdt, etc.)</td>
+</tr>
+</tbody></table>
+<h2 id="orderbooks">Orderbooks</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/orderbooks"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"bids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"asks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-02T21:36:29.395Z"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"btc-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"bids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"asks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-02T21:36:29.395Z"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves 10 level bids and 10 level asks of the orderbook for all symbols.</p>
+<h3 id="http-request-8">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/orderbooks</code></p>
+<h2 id="trades">Trades</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/trades?symbol=xht-usdt"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-23T04:00:20.744Z"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.21</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-23T03:32:38.927Z"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.23</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sell"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-23T03:13:42.361Z"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves the last 30 trades.</p>
+<h3 id="http-request-9">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/trades</code></p>
+<h3 id="parameters-3">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>symbol</td>
+<td>string</td>
+<td>Optional</td>
+<td>The currency pair symbol (xht-usdt, etc.)</td>
+</tr>
+</tbody></table>
+<h2 id="chart">Chart</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/chart?symbol=xht-usdt&amp;resolution=1D&amp;from=1616987453&amp;to=1619579513"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-04-14T00:00:00.000Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"close"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.21</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.21</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mf">204.2</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-04-19T00:00:00.000Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"close"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mf">437.8</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves a trading pair's trade history HOLCV.</p>
+<h3 id="http-request-10">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/chart?symbol=${symbol}&amp;resolution=${resolution}&amp;from=${from}&amp;to=${to}</code></p>
+<h3 id="parameters-4">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>symbol</td>
+<td>string</td>
+<td>Required</td>
+<td>Symbol to get</td>
+</tr>
+<tr>
+<td>resolution</td>
+<td>string</td>
+<td>Required</td>
+<td>Time interval resolution (15, 60, 240, 1D, 1W)</td>
+</tr>
+<tr>
+<td>from</td>
+<td>string</td>
+<td>Required</td>
+<td>Beginning UNIX timestamp</td>
+</tr>
+<tr>
+<td>to</td>
+<td>string</td>
+<td>Required</td>
+<td>Ending UNIX timestamp</td>
+</tr>
+</tbody></table>
+<h2 id="charts">Charts</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/charts?resolution=1D&amp;from=1551663947&amp;to=1582768007"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"xht-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-01-01T00:00:00.000Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"close"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.23</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.23</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mi">13538</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-01-02T00:00:00.000Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"close"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mi">54</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-01-03T00:00:00.000Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"close"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.201</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"low"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"volume"</span><span class="p">:</span><span class="w"> </span><span class="mi">25982</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="err">...</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"btc-usdt"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves trade history HOLCV for all pairs.</p>
+<h3 id="http-request-11">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/charts?resolution=${resolution}&amp;from=${from}&amp;to=${to}</code></p>
+<h3 id="parameters-5">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>resolution</td>
+<td>string</td>
+<td>Required</td>
+<td>Time interval resolution (15, 60, 240, 1D, 1W)</td>
+</tr>
+<tr>
+<td>from</td>
+<td>string</td>
+<td>Required</td>
+<td>Beginning UNIX timestamp</td>
+</tr>
+<tr>
+<td>to</td>
+<td>string</td>
+<td>Required</td>
+<td>Ending UNIX timestamp</td>
+</tr>
+</tbody></table>
+<h1 id="private">Private</h1>
+<aside class="notice">
+You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API_EXPIRES</code> with your own values in the header of all private http requests. Refer to the <a href="https://apidocs.hollaex.com/?shell#authentication">authentication section</a> above to learn more.
+</aside>
+<h2 id="get-user">Get User</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"https://api.hollaex.com/v2/user"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fight@club.com"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"full_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tyler Durden"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"gender"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"nationality"</span><span class="p">:</span><span class="w"> </span><span class="s2">"USA"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"dob"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2017-07-21T17:32:28.000Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"phone_number"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"address"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bradford"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"537 Paper Street"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"USA"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"postal_code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"19808"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"id_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"passport"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"number"</span><span class="p">:</span><span class="w"> </span><span class="s2">"999"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"issued_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2017-07-21T17:32:28.000Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"expiration_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2017-07-21T17:32:28.000Z"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"bank_account"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"crypto_wallet"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+    </span><span class="nl">"verification_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"email_verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"otp_enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"activated"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"narrator"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"affiliation_code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"STRING"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"settings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"chat"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"set_username"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"risk"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"popup_warning"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"order_portfolio_percentage"</span><span class="p">:</span><span class="w"> </span><span class="mi">90</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"audio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"all"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"order_placed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"public_trade"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"click_amounts"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"order_canceled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"order_completed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"quick_trade_success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"quick_trade_timeout"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"get_quote_quick_trade"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"order_partially_completed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"interface"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"theme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dark"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"order_book_levels"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"notification"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"popup_order_completed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"popup_order_confirmation"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"popup_order_partially_filled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"affiliation_rate"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"network_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-10-06T11:01:46.715Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-16T07:48:03.108Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"balance"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"usdt_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"usdt_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"xht_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"xht_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="err">...</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-16T05:48:28.014Z"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"wallet"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0xb9b424250b1d5025f69d5c099b7a90f0a0a9c275"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eth"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"standard"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"is_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-04-07T07:23:33.212Z"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0xb9b424250b1d5025f69d5c099b7a90f0a0a9c275"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eth"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"standard"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"is_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-04-22T13:46:54.014Z"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="err">...</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint gets user's information, wallet address as well as his balance.</p>
+<h3 id="http-request-12">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/user</code></p>
+<h2 id="get-balance">Get Balance</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"https://api.hollaex.com/v2/user/balance"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"xht_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"xht_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"usdt_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"usdt_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+    </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-23T04:14:08.705Z"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint gets a user's balance.</p>
+<h3 id="http-request-13">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/user/balance</code></p>
+<h2 id="get-deposits">Get Deposits</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"https://api.hollaex.com/v2/user/deposits"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">229</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"transaction_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"dismissed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"rejected"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"processing"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"waiting"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deposit"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eth"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-16T05:48:28.011Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-16T05:48:28.011Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">90</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint displays user's deposits</p>
+<h3 id="http-request-14">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/user/deposits</code></p>
+<h3 id="parameters-6">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>currency</td>
+<td>string</td>
+<td>Optional</td>
+<td>The currency pair symbol</td>
+</tr>
+<tr>
+<td>limit</td>
+<td>number</td>
+<td>Optional</td>
+<td>Number of elements to return. Default: 50. Maximun: 100</td>
+</tr>
+<tr>
+<td>page</td>
+<td>number</td>
+<td>Optional</td>
+<td>Page of data to retrieve</td>
+</tr>
+<tr>
+<td>order_by</td>
+<td>string</td>
+<td>Optional</td>
+<td>Field to order data</td>
+</tr>
+<tr>
+<td>order</td>
+<td>string</td>
+<td>Optional</td>
+<td>asc or desc</td>
+</tr>
+<tr>
+<td>transaction_id</td>
+<td>string</td>
+<td>Optional</td>
+<td>Get deposits with this transaction ID</td>
+</tr>
+<tr>
+<td>address</td>
+<td>string</td>
+<td>Optional</td>
+<td>Get deposits made to this address</td>
+</tr>
+<tr>
+<td>status</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Completed status of deposits to get</td>
+</tr>
+<tr>
+<td>dismissed</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Dismissed status of deposits to get</td>
+</tr>
+<tr>
+<td>rejected</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Rejected status of deposits to get</td>
+</tr>
+<tr>
+<td>processing</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Processing status of deposits to get</td>
+</tr>
+<tr>
+<td>waiting</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Waiting status of deposits to get</td>
+</tr>
+<tr>
+<td>start_date</td>
+<td>date-time</td>
+<td>Optional</td>
+<td>Starting date of queried data in ISO 8601 format</td>
+</tr>
+<tr>
+<td>end_date</td>
+<td>date-time</td>
+<td>Optional</td>
+<td>Ending date of queried data in ISO 8601 format</td>
+</tr>
+<tr>
+<td>format</td>
+<td>string</td>
+<td>Optional</td>
+<td>Pass value csv to download csv file</td>
+</tr>
+</tbody></table>
+<h2 id="get-withdrawals">Get Withdrawals</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"https://api.hollaex.com/v2/user/withdrawals"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">224</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"transaction_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"dismissed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"rejected"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"processing"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"waiting"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"withdrawal"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eth"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-15T02:36:47.167Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-15T02:36:47.167Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">90</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint displays user's withdrawals</p>
+<h3 id="http-request-15">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/user/withdrawals</code></p>
+<h3 id="parameters-7">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>currency</td>
+<td>string</td>
+<td>Optional</td>
+<td>The currency pair symbol (xht-usdt)</td>
+</tr>
+<tr>
+<td>limit</td>
+<td>number</td>
+<td>Optional</td>
+<td>Number of elements to return. Default: 50. Maximun: 100</td>
+</tr>
+<tr>
+<td>page</td>
+<td>number</td>
+<td>Optional</td>
+<td>Page of data to retrieve</td>
+</tr>
+<tr>
+<td>order_by</td>
+<td>string</td>
+<td>Optional</td>
+<td>Field to order data</td>
+</tr>
+<tr>
+<td>order</td>
+<td>string</td>
+<td>Optional</td>
+<td>asc or desc</td>
+</tr>
+<tr>
+<td>transaction_id</td>
+<td>string</td>
+<td>Optional</td>
+<td>Get withdrawals with this transaction ID</td>
+</tr>
+<tr>
+<td>address</td>
+<td>string</td>
+<td>Optional</td>
+<td>Get withdrawals made to this address</td>
+</tr>
+<tr>
+<td>status</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Completed status of withdrawals to get</td>
+</tr>
+<tr>
+<td>dismissed</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Dismissed status of withdrawals to get</td>
+</tr>
+<tr>
+<td>rejected</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Rejected status of withdrawals to get</td>
+</tr>
+<tr>
+<td>processing</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Processing status of withdrawals to get</td>
+</tr>
+<tr>
+<td>waiting</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Waiting status of withdrawals to get</td>
+</tr>
+<tr>
+<td>start_date</td>
+<td>date-time</td>
+<td>Optional</td>
+<td>Starting date of queried data in ISO 8601 format</td>
+</tr>
+<tr>
+<td>end_date</td>
+<td>date-time</td>
+<td>Optional</td>
+<td>Ending date of queried data i ISO 8601 format</td>
+</tr>
+<tr>
+<td>format</td>
+<td>string</td>
+<td>Optional</td>
+<td>Pass value csv to download csv file</td>
+</tr>
+</tbody></table>
+<h2 id="get-withdrawal-fee">Get Withdrawal Fee</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"https://api.hollaex.com/v2/user/withdrawal/fee?symbol=</span><span class="nv">$symbol</span><span class="s2">"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.001</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint gets the withdrawal fee for a certain currency</p>
+<h3 id="http-request-16">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/user/withdrawal/fee?currency=${currency}</code></p>
+<h3 id="parameters-8">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>currency</td>
+<td>string</td>
+<td>Required</td>
+<td>The desired currency e.g. xht</td>
+</tr>
+</tbody></table>
+<h2 id="withdrawal">Withdrawal</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> POST
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span>
+  <span class="nt">-d</span> <span class="s1">'{"currency":$currency,"amount":$amount,"address":$address}'</span>
+  <span class="s2">"https://api.hollaex.com/v2/user/withdrawal"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Withdrawal request is in the queue and will be processed."</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"transaction_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"d696dd5d-3226-4662-8d86-3da3d8eb68ff"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint directly creates a withdrawal for the user, only available via
+HMAC tokens with the withdrawal permission.</p>
+<h3 id="http-request-17">HTTP Request</h3>
+<p><code>POST https://api.hollaex.com/v2/user/withdrawal</code></p>
+<h3 id="parameters-9">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>currency</td>
+<td>string</td>
+<td>Required</td>
+<td>The desired currency e.g. xht</td>
+</tr>
+<tr>
+<td>amount</td>
+<td>number</td>
+<td>Required</td>
+<td>The amount to withdrawal e.g. 5</td>
+</tr>
+<tr>
+<td>address</td>
+<td>string</td>
+<td>Required</td>
+<td>The recipient wallet's address</td>
+</tr>
+<tr>
+<td>network</td>
+<td>string</td>
+<td>Optional</td>
+<td>Network of currency being withdrawn if there are multiple networks for currency</td>
+</tr>
+</tbody></table>
+<h2 id="get-trades">Get Trades</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"https://api.hollaex.com/v2/user/trades"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sell"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.15</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-15T07:34:34.203Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"order_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint displays user's trades</p>
+<h3 id="http-request-18">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/user/trades</code></p>
+<h3 id="parameters-10">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>symbol</td>
+<td>string</td>
+<td>Optional</td>
+<td>The currency pair symbol</td>
+</tr>
+<tr>
+<td>limit</td>
+<td>number</td>
+<td>Optional</td>
+<td>Number of elements to return. Default: 50. Maximun: 100</td>
+</tr>
+<tr>
+<td>page</td>
+<td>number</td>
+<td>Optional</td>
+<td>Page of data to retrieve</td>
+</tr>
+<tr>
+<td>order_by</td>
+<td>string</td>
+<td>Optional</td>
+<td>Field to order data</td>
+</tr>
+<tr>
+<td>order</td>
+<td>string</td>
+<td>Optional</td>
+<td>asc or desc</td>
+</tr>
+<tr>
+<td>start_date</td>
+<td>date-time</td>
+<td>Optional</td>
+<td>Starting date of queried data in ISO 8601 format</td>
+</tr>
+<tr>
+<td>end_date</td>
+<td>date-time</td>
+<td>Optional</td>
+<td>Ending date of queried data in ISO 8601 format</td>
+</tr>
+<tr>
+<td>format</td>
+<td>string</td>
+<td>Optional</td>
+<td>Pass value csv to download csv file</td>
+</tr>
+</tbody></table>
+<h2 id="get-all-orders">Get All Orders</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"https://api.hollaex.com/v2/orders"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sell"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.09</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">116</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T02:32:38.910Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T02:32:38.910Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"User"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">116</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fight@club.com"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"narrator"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"exchange_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">176</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint gets all active orders placed by the user</p>
+<h3 id="http-request-19">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/orders</code></p>
+<h3 id="parameters-11">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>symbol</td>
+<td>string</td>
+<td>Optional</td>
+<td>The currency pair symbol</td>
+</tr>
+<tr>
+<td>side</td>
+<td>string</td>
+<td>Optional</td>
+<td>Side of orders to query (buy, sell)</td>
+</tr>
+<tr>
+<td>open</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Open status of order</td>
+</tr>
+<tr>
+<td>limit</td>
+<td>number</td>
+<td>Optional</td>
+<td>Number of elements to return. Default: 50. Maximun: 100</td>
+</tr>
+<tr>
+<td>page</td>
+<td>number</td>
+<td>Optional</td>
+<td>Page of data to retrieve</td>
+</tr>
+<tr>
+<td>order_by</td>
+<td>string</td>
+<td>Optional</td>
+<td>Field to order data</td>
+</tr>
+<tr>
+<td>order</td>
+<td>string</td>
+<td>Optional</td>
+<td>asc or desc</td>
+</tr>
+<tr>
+<td>start_date</td>
+<td>date-time</td>
+<td>Optional</td>
+<td>Starting date of queried data in ISO 8601 format</td>
+</tr>
+<tr>
+<td>end_date</td>
+<td>date-time</td>
+<td>Optional</td>
+<td>Ending date of queried data in ISO 8601 format</td>
+</tr>
+</tbody></table>
+<h2 id="get-order">Get Order</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"https://api.hollaex.com/v2/order?</span><span class="nv">$order_id</span><span class="s2">"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sell"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.09</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">116</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T02:32:38.910Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T02:32:38.910Z"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint gets an order by its id.</p>
+<h3 id="http-request-20">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/order?order_id=${order_id}</code></p>
+<h3 id="parameters-12">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>order_id</td>
+<td>string</td>
+<td>Required</td>
+<td>Order unique Id</td>
+</tr>
+</tbody></table>
+<h2 id="create-order">Create Order</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> POST
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span>
+  <span class="nt">-d</span> <span class="s1">'{"symbol":$symbol,"side":$side,"size":$size,"type":$type,"price":$price}'</span>
+  <span class="s2">"https://api.hollaex.com/v2/order"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sell"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fee_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"taker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">116</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T03:03:19.231Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T03:03:19.231Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint places an order for the user</p>
+<h3 id="http-request-21">HTTP Request</h3>
+<p><code>POST https://api.hollaex.com/v2/order</code></p>
+<h3 id="parameters-13">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>symbol</td>
+<td>string</td>
+<td>Required</td>
+<td>The currency pair symbol (xht-usdt)</td>
+</tr>
+<tr>
+<td>side</td>
+<td>string</td>
+<td>Required</td>
+<td>buy or sell order</td>
+</tr>
+<tr>
+<td>size</td>
+<td>number</td>
+<td>Required</td>
+<td>The amount of the order</td>
+</tr>
+<tr>
+<td>type</td>
+<td>string</td>
+<td>Required</td>
+<td>limit or market order type</td>
+</tr>
+<tr>
+<td>price</td>
+<td>number</td>
+<td>Required if limit order</td>
+<td>Only should be used when type is limit</td>
+</tr>
+<tr>
+<td>stop</td>
+<td>number</td>
+<td>Optional</td>
+<td>Stop price of order</td>
+</tr>
+<tr>
+<td>meta</td>
+<td>object</td>
+<td>Optional</td>
+<td>Object with other options</td>
+</tr>
+<tr>
+<td>meta.post_only</td>
+<td>boolean</td>
+<td>Optional</td>
+<td>Set to true if order should only be made if market maker</td>
+</tr>
+<tr>
+<td>meta.note</td>
+<td>string</td>
+<td>Optional</td>
+<td>Additional note to add to order data</td>
+</tr>
+</tbody></table>
+<h2 id="cancel-all-orders">Cancel All Orders</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> DELETE
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"https://api.hollaex.com/v2/order/all?symbol=xht-usdt"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">116</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sell"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T03:04:59.607Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T03:05:02.945Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"canceled"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usdt"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fee_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"taker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint cancels all orders of the same currency pair symbol, placed by the user.</p>
+<h3 id="http-request-22">HTTP Request</h3>
+<p><code>DELETE https://api.hollaex.com/v2/order/all</code></p>
+<h3 id="parameters-14">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>symbol</td>
+<td>string</td>
+<td>Required</td>
+<td>The currency pair symbol</td>
+</tr>
+</tbody></table>
+<h2 id="cancel-order">Cancel Order</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET
+  <span class="nt">-H</span> <span class="s2">"api-key: </span><span class="nv">$API_KEY</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-signature: </span><span class="nv">$API_SIGNATURE</span><span class="s2">"</span>
+  <span class="nt">-H</span> <span class="s2">"api-expires: </span><span class="nv">$API_EXPIRES</span><span class="s2">"</span>
+  <span class="s2">"https://api.hollaex.com/v2/order?order_id=</span><span class="nv">$order_id</span><span class="s2">"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">116</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T03:07:36.244Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-02-17T03:07:52.683Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"canceled"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"fee_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"taker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint cancels an order by getting its id</p>
+<h3 id="http-request-23">HTTP Request</h3>
+<p><code>DELETE https://api.hollaex.com/v2/order?order_id=${order_id}</code></p>
+<h3 id="parameters-15">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>order_id</td>
+<td>string</td>
+<td>Required</td>
+<td>Specific order unique Id</td>
+</tr>
+</tbody></table>
+<h1 id="tradingview">TradingView</h1>
+<p>HollaEx fully supports the TradingView UDF API.</p>
+<h2 id="config">Config</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/udf/config"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"supported_resolutions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"60"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"1D"</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"supports_group_request"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"supports_marks"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"supports_search"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"supports_timescale_marks"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves the TradingView UDF config.</p>
+<h3 id="http-request-24">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/udf/config</code></p>
+<h2 id="history">History</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/udf/history?symbol=xht-usdt&amp;resolution=1D&amp;from=1551663947&amp;to=1582768007"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"c"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"h"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"l"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"o"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"v"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"s"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves the TradigView UDF history HOLCV.</p>
+<h3 id="http-request-25">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/udf/history?symbol=${symbol}&amp;resolution=${resolution}&amp;from=${from}&amp;to=${to}</code></p>
+<h3 id="parameters-16">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>symbol</td>
+<td>string</td>
+<td>Required</td>
+<td>The currency pair symbol (xht-usdt, etc.)</td>
+</tr>
+<tr>
+<td>resolution</td>
+<td>string</td>
+<td>Required</td>
+<td>Time interval resolution (1D, 60, etc.)</td>
+</tr>
+<tr>
+<td>from</td>
+<td>string</td>
+<td>Required</td>
+<td>Beginning UNIX timestamp</td>
+</tr>
+<tr>
+<td>to</td>
+<td>string</td>
+<td>Required</td>
+<td>Ending UNIX timestamp</td>
+</tr>
+</tbody></table>
+<h2 id="symbols">Symbols</h2>
+<blockquote>
+<p>Request</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://api.hollaex.com/v2/udf/symbols?symbol=xht-usdt"</span>
+</code></pre></div>
+<blockquote>
+<p>Response</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bitHolla"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"ticker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"exchange"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HollaEx"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"has_intraday"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"has_daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"has_weekly_and_monthly"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"session"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24x7"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"regular_session"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24x7"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"pricescale"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"volume_precision"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"has_empty_bars"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>This endpoint retrieves system a TradingView UDF symbol.</p>
+<h3 id="http-request-26">HTTP Request</h3>
+<p><code>GET https://api.hollaex.com/v2/udf/symbols?symbol=${symbol}</code></p>
+<h3 id="parameters-17">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>symbol</td>
+<td>string</td>
+<td>Required</td>
+<td>The currency pair symbol (xht-usdt, etc.)</td>
+</tr>
+</tbody></table>
+<h1 id="websocket">Websocket</h1>
+<p>Connection to public and private channels are available through the path <code>https://api.hollaex.com/stream</code>. HollaEx Exchanges can be connected to using any websocket libraries. For this documentation, we will use the library <a href="https://apidocs.hollaex.com/&#39;https://github.com/websockets/ws&#39;"><code>ws</code></a>.</p>
+<h2 id="connecting">Connecting</h2>
+<blockquote>
+<p>Connection</p>
+</blockquote>
+<div class="highlight"><pre class="highlight javascript tab-javascript"><code>
+    <span class="kd">const</span> <span class="nx">WebSocket</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="dl">'</span><span class="s1">ws</span><span class="dl">'</span><span class="p">);</span>
+
+    <span class="c1">// Public</span>
+    <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">WebSocket</span><span class="p">(</span><span class="dl">'</span><span class="s1">https://api.hollaex.com/stream</span><span class="dl">'</span><span class="p">);</span>
+
+    <span class="c1">// Private Bearer</span>
+    <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">WebSocket</span><span class="p">(</span><span class="s2">`https://api.hollaex.com/stream?authorization=Bearer%20</span><span class="p">${</span><span class="nx">TOKEN</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+
+    <span class="c1">// Private HMAC</span>
+    <span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">WebSocket</span><span class="p">(</span><span class="s2">`https://api.hollaex.com/stream?api-key=</span><span class="p">${</span><span class="nx">API</span><span class="o">-</span><span class="nx">KEY</span><span class="p">}</span><span class="s2">&amp;api-signature=</span><span class="p">${</span><span class="nx">API</span><span class="o">-</span><span class="nx">SIGNATURE</span><span class="p">}</span><span class="s2">&amp;api-expires=</span><span class="p">${</span><span class="nx">API</span><span class="o">-</span><span class="nx">EXPIRES</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+
+    <span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="dl">'</span><span class="s1">open</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="c1">// Ping message to keep connection alive</span>
+        <span class="nx">setInterval</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+            <span class="nx">client</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span>
+                <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+                    <span class="na">op</span><span class="p">:</span> <span class="dl">'</span><span class="s1">ping</span><span class="dl">'</span>
+                <span class="p">})</span>
+            <span class="p">)</span>
+        <span class="p">})</span>
+    <span class="p">},</span> <span class="mi">30000</span><span class="p">);</span>
+
+</code></pre></div>
+<p>Connection for public events does not require authentication while private events do. Users can use Bearer or HMAC authentication.
+For HMAC, the method is <code>CONNECT</code> and the path is <code>/stream</code>. Refer to the <a href="https://apidocs.hollaex.com/&#39;#Authentication&#39;">Authentication</a> section for more information on HMAC-SHA256.</p>
+
+<p>Websocket connections will disconnect if a message is not sent within one minute. To keep a connection alive, you can sent a <code>ping</code> message every ~30 seconds.</p>
+<h3 id="path">PATH</h3>
+<p><code>https://api.hollaex.com/stream</code></p>
+<h3 id="parameters-18">PARAMETERS</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required/Optional</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>authorization (<em>Bearer</em>)</td>
+<td>string</td>
+<td>Optional</td>
+<td>A bearer token required to subscribe to private events.</td>
+</tr>
+<tr>
+<td>api-key (<em>HMAC</em>)</td>
+<td>string</td>
+<td>Optional</td>
+<td>Your exchange api-key</td>
+</tr>
+<tr>
+<td>api-signature (<em>HMAC</em>)</td>
+<td>string</td>
+<td>Optional</td>
+<td>An api-signature created using HMAC SHA256</td>
+</tr>
+<tr>
+<td>api-expires (<em>HMAC</em>)</td>
+<td>string</td>
+<td>Optional</td>
+<td>Expiry time of request</td>
+</tr>
+</tbody></table>
+<h2 id="sending-receiving-messages">Sending/Receiving Messages</h2>
+<blockquote>
+<p>Connection</p>
+</blockquote>
+<div class="highlight"><pre class="highlight javascript tab-javascript"><code>
+    <span class="nx">client</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span>
+        <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+            <span class="na">op</span><span class="p">:</span> <span class="nx">OPERATION</span><span class="p">,</span>
+            <span class="na">args</span><span class="p">:</span> <span class="p">[</span><span class="nx">EVENTS</span><span class="p">]</span>
+        <span class="p">})</span>
+    <span class="p">);</span>
+
+    <span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="dl">'</span><span class="s1">message</span><span class="dl">'</span><span class="p">,</span> <span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">data</span> <span class="o">=</span> <span class="nx">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+    <span class="p">})</span>
+
+</code></pre></div><h3 id="operations">Operations</h3>
+<table><thead>
+<tr>
+<th>Operation</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>subscribe</td>
+<td>Subscribe to events.</td>
+</tr>
+<tr>
+<td>unsubscribe</td>
+<td>Unsubscribe to events.</td>
+</tr>
+<tr>
+<td>ping</td>
+<td>Ping-pong message for keeping connections alive.</td>
+</tr>
+</tbody></table>
+<h3 id="events">Events</h3>
+<table><thead>
+<tr>
+<th>Events</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>orderbook</td>
+<td>Public event for orderbook updates.</td>
+</tr>
+<tr>
+<td>trades</td>
+<td>Public event for trade updates.</td>
+</tr>
+<tr>
+<td>order</td>
+<td>Private event for user order updates.</td>
+</tr>
+<tr>
+<td>wallet</td>
+<td>Private even for wallet balance updates.</td>
+</tr>
+</tbody></table>
+<h2 id="public-events">Public Events</h2>
+<blockquote>
+<p>Connection</p>
+</blockquote>
+<div class="highlight"><pre class="highlight javascript tab-javascript"><code>
+    <span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="dl">'</span><span class="s1">open</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+
+        <span class="c1">// Subscribe</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span>
+            <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+                <span class="na">op</span><span class="p">:</span> <span class="dl">'</span><span class="s1">subscribe</span><span class="dl">'</span><span class="p">,</span>
+                <span class="na">args</span><span class="p">:</span> <span class="p">[</span><span class="dl">'</span><span class="s1">orderbook</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">trades</span><span class="dl">'</span><span class="p">]</span>
+            <span class="p">})</span>
+        <span class="p">);</span>
+
+        <span class="c1">// On message</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="dl">'</span><span class="s1">message</span><span class="dl">'</span><span class="p">,</span> <span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+            <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">data</span><span class="p">));</span>
+        <span class="p">});</span>
+
+        <span class="c1">// Unsubscribe</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span>
+            <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+                <span class="na">op</span><span class="p">:</span> <span class="dl">'</span><span class="s1">unsubscribe</span><span class="dl">'</span><span class="p">,</span>
+                <span class="na">args</span><span class="p">:</span> <span class="p">[</span><span class="dl">'</span><span class="s1">orderbook</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">trades</span><span class="dl">'</span><span class="p">]</span>
+            <span class="p">})</span>
+        <span class="p">);</span>
+    <span class="p">})</span>
+
+</code></pre></div><h3 id="events-2">EVENTS</h3>
+<p>The public events you can subscribe to are:</p>
+
+<table><thead>
+<tr>
+<th>Event</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>orderbook</td>
+<td>Notification with orderbook symbol and data update. To subscribe to a specific pair, you can pass the pair after a colon. Ex: <code>orderbook:xht-usdt</code>.</td>
+</tr>
+<tr>
+<td>trades</td>
+<td>Notification with trade data. To subscribe to a specific pair, you can pass the pair after a colon. Ex: <code>trades:xht-usdt</code>.</td>
+</tr>
+</tbody></table>
+<h2 id="public-updates">Public Updates</h2>
+<blockquote>
+<p>orderbook</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="w">
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"orderbook"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partial"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"bids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+            </span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">],</span><span class="w">
+            </span><span class="err">...</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"asks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+            </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w">
+            </span><span class="err">...</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-12-15T06:45:27.766Z"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="mi">1608015328</span><span class="w">
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre></div>
+<blockquote>
+<p>trades</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="w">
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"trade"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partial"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.012</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-12-15T07:25:28.887Z"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="err">...</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="mi">1608015328</span><span class="w">
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre></div><h2 id="private-events">Private Events</h2>
+<blockquote>
+<p>Connection</p>
+</blockquote>
+<div class="highlight"><pre class="highlight javascript tab-javascript"><code>
+    <span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="dl">'</span><span class="s1">open</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+
+        <span class="c1">// Subscribe</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span>
+            <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+                <span class="na">op</span><span class="p">:</span> <span class="dl">'</span><span class="s1">subscribe</span><span class="dl">'</span><span class="p">,</span>
+                <span class="na">args</span><span class="p">:</span> <span class="p">[</span><span class="dl">'</span><span class="s1">order</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">wallet</span><span class="dl">'</span><span class="p">]</span>
+            <span class="p">})</span>
+        <span class="p">);</span>
+
+        <span class="c1">// On message</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="dl">'</span><span class="s1">message</span><span class="dl">'</span><span class="p">,</span> <span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+            <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">data</span><span class="p">));</span>
+        <span class="p">});</span>
+
+        <span class="c1">// Unsubscribe</span>
+        <span class="nx">client</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span>
+            <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+                <span class="na">op</span><span class="p">:</span> <span class="dl">'</span><span class="s1">unsubscribe</span><span class="dl">'</span><span class="p">,</span>
+                <span class="na">args</span><span class="p">:</span> <span class="p">[</span><span class="dl">'</span><span class="s1">order</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">wallet</span><span class="dl">'</span><span class="p">]</span>
+            <span class="p">})</span>
+        <span class="p">);</span>
+    <span class="p">})</span>
+
+</code></pre></div><h3 id="events-3">EVENTS</h3>
+<p>The private events you can subscribe to are:</p>
+
+<table><thead>
+<tr>
+<th>Event</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>order</td>
+<td>Notifications for newly created orders and order updates.</td>
+</tr>
+<tr>
+<td>wallet</td>
+<td>Notifications for balance updates.</td>
+</tr>
+</tbody></table>
+<h2 id="private-updates">Private Updates</h2>
+<blockquote>
+<p>order</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="w">
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partial"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7d3d9545-b7e6-4e7f-84a0-a39efa4cb173"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+            </span><span class="nl">"fee_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"taker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-11-30T07:45:43.819Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="err">...</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="mi">1608022610</span><span class="w">
+</span><span class="p">}</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"insert"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7d3d9545-b7e6-4e7f-84a0-a39efa4cb173"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+            </span><span class="nl">"fee_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"taker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-11-30T07:45:43.819Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-12-15T08:56:45.066Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="err">...</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="mi">1608022610</span><span class="w">
+</span><span class="p">}</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"insert"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7d3d9545-b7e6-4e7f-84a0-a39efa4cb173"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"side"</span><span class="p">:</span><span class="w"> </span><span class="s2">"buy"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht-usdt"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limit"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"filled"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"stop"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"fee_coin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xht"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+            </span><span class="nl">"fee_structure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"maker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"taker"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-11-30T07:45:43.819Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-12-15T08:56:45.066Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="err">...</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="mi">1608022610</span><span class="w">
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre></div><h3 id="order-status-and-action">Order status and action</h3>
+<p>The <code>status</code> of the order can be <code>new</code>, <code>pfilled</code>, <code>filled</code>, and <code>canceled</code>.</p>
+
+<p>The <code>action</code> of the data determines what caused it to happen. All three are explained below:</p>
+
+<table><thead>
+<tr>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>partial</td>
+<td>All previous and current orders. Is the first order data received when connecting. Max: 50. Descending order.</td>
+</tr>
+<tr>
+<td>insert</td>
+<td>When user's order is added. The status of the order can be either new, pfilled, or filled.</td>
+</tr>
+<tr>
+<td>update</td>
+<td>When user's order status is updated. Status can be pfilled, filled, and canceled.</td>
+</tr>
+</tbody></table>
+
+<blockquote>
+<p>wallet</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="w">
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wallet"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partial"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"usdt_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"usdt_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"xht_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"xht_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"xmr_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"xmr_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"btc_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"btc_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"eth_balance"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"eth_available"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="err">...</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-12-15T08:41:24.048Z"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="mi">1608021684</span><span class="w">
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre></div><h1 id="errors">Errors</h1>
+<aside class="dangers">
 List of http request errors you might get from HollaEx.
-The HollaEx API uses the following error codes:
+</aside>
 
-Error Code	Meaning
-400	Bad Request -- Your request is invalid.
-403	Unauthorized/Forbidden -- Your api token is not valid.
-404	Not Found -- The specified request could not be found.
-405	Method Not Allowed -- You tried to access a request with an invalid method.
-410	Gone -- The request has been removed from our servers.
-429	Too Many Requests -- You're requesting too many requests! Slow down!
-500	Internal Server Error -- We had a problem with our server. Try again later.
-503	Service Unavailable -- We're temporarily offline for maintenance. Please try again later.
+<p>The HollaEx API uses the following error codes:</p>
+
+<table><thead>
+<tr>
+<th>Error Code</th>
+<th>Meaning</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>400</td>
+<td>Bad Request -- Your request is invalid.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Unauthorized/Forbidden -- Your api token is not valid.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found -- The specified request could not be found.</td>
+</tr>
+<tr>
+<td>405</td>
+<td>Method Not Allowed -- You tried to access a request with an invalid method.</td>
+</tr>
+<tr>
+<td>410</td>
+<td>Gone -- The request has been removed from our servers.</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Too Many Requests -- You're requesting too many requests! Slow down!</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Internal Server Error -- We had a problem with our server. Try again later.</td>
+</tr>
+<tr>
+<td>503</td>
+<td>Service Unavailable -- We're temporarily offline for maintenance. Please try again later.</td>
