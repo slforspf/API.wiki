@@ -50,13 +50,7 @@ api-expires: &lt;API_EXPIRES&gt;
 <aside class="notice">
 You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API_EXPIRES</code> with your own values.
 </aside>
-<h1 id="api-client-libraries">API Client Libraries</h1>
-<p>Client libraries make it simple to utilize our API. Currently, there are two libraries for Forus Platform that support three languages:</p>
 
-<ul>
-<li><a href="https://github.com/bitholla/hollaex-node-lib">Forus Platform Node Library</a> - Our official library that supports Node.js. Connects to both our API and websocket.</li>
-<li><a href="https://ccxt.trade/">CCXT</a> - An authorized library that supports Node.js, PHP, and Python. Connects to our API.</li>
-</ul>
 <h1 id="public">Public</h1><h2 id="health">Health</h2>
 <blockquote>
 <p>Request</p>
