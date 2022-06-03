@@ -86,9 +86,9 @@ You must replace <code>API_KEY</code>, <code>API_SIGNATURE</code>, and <code>API
 </blockquote>
 <div class="highlight"><pre class="highlight shell tab-shell" style=""><code>curl <span class="nt">-X</span> GET <span class="s2">"https://app.foruspf.com/api/v2/kit"</span>
 </code></pre></div>
-<blockquote>
 
 <p>This endpoint retrieves system kit configurations for the client.</p>
+
 <h3 id="http-request-3">HTTP Request</h3>
 <p><code>GET https://app.foruspf.com/api/v2/kit</code></p>
 <h2 id="tiers">Tiers</h2>
