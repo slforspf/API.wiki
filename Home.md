@@ -520,6 +520,7 @@ GET https://app.foruspf.com/api/v2/ticker?symbol=${symbol}
 PARAMETERS
 Parameter	Type	Required/Optional	Description
 symbol	string	Required	The currency pair symbol (xht-usdt)
+
 Tickers
 Request
 
