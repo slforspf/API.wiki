@@ -734,7 +734,7 @@ resolution	string	Required	Time interval resolution (15, 60, 240, 1D, 1W)
 from	string	Required	Beginning UNIX timestamp
 to	string	Required	Ending UNIX timestamp
 Private
- You must replace API_KEY, API_SIGNATURE, and API_EXPIRES with your own values in the header of all private http requests. Refer to the [authentication section](https://apidocs.Forus Platform.com/?shell#authentication) above to learn more.
+ You must replace API_KEY, API_SIGNATURE, and API_EXPIRES with your own values in the header of all private http requests. Refer to the [authentication section](https://github.com/slforspf/API/wiki#authentication) above to learn more.
 Get User
 Request
 
@@ -1363,7 +1363,7 @@ PARAMETERS
 Parameter	Type	Required/Optional	Description
 symbol	string	Required	The currency pair symbol (xht-usdt, etc.)
 Websocket
-Connection to public and private channels are available through the path https://app.foruspf.com/api/stream. Forus Platform Exchanges can be connected to using any websocket libraries. For this documentation, we will use the library [ws](https://apidocs.Forus Platform.com/'https://github.com/websockets/ws').
+Connection to public and private channels are available through the path https://app.foruspf.com/api/stream. Forus Platform Exchanges can be connected to using any websocket libraries.
 
 Connecting
 Connection
@@ -1391,7 +1391,7 @@ Connection
         })
     }, 30000);
 
-Connection for public events does not require authentication while private events do. Users can use Bearer or HMAC authentication. For HMAC, the method is CONNECT and the path is /stream. Refer to the [Authentication](https://apidocs.Forus Platform.com/'#Authentication') section for more information on HMAC-SHA256.
+Connection for public events does not require authentication while private events do. Users can use Bearer or HMAC authentication. For HMAC, the method is CONNECT and the path is /stream. Refer to the [Authentication](https://github.com/slforspf/API/wiki#authentication) section for more information on HMAC-SHA256.
 
 Websocket connections will disconnect if a message is not sent within one minute. To keep a connection alive, you can sent a ping message every ~30 seconds.
 
